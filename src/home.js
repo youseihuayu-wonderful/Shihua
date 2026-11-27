@@ -41,10 +41,10 @@ document.getElementById('page-root').innerHTML = `
           <img class="portrait-cutout" width="640" height="838" alt="">
           <div class="portrait-caption"><span><b data-degree></b><br><i data-specialization></i></span><strong data-location></strong></div>
         </div>
-        <div class="telemetry-card" aria-label="Decorative response illustration">
-          <div class="telemetry-head"><span>CONTROL LOOP</span><b>ILLUSTRATION</b></div>
+        <div class="telemetry-card" aria-label="Decorative research signal, not experimental data">
+          <div class="telemetry-head"><span>RESEARCH SIGNAL</span><b>ILLUSTRATION</b></div>
           <svg viewBox="0 0 320 104" aria-hidden="true"><path class="grid" d="M0 26H320M0 52H320M0 78H320M64 0V104M128 0V104M192 0V104M256 0V104"/><path class="signal" pathLength="1" d="M0 77 C20 77 25 17 44 21 S67 76 88 59 S112 35 132 48 S157 63 177 53 S202 44 222 50 S244 56 263 51 S288 48 320 51"/></svg>
-          <div class="telemetry-foot"><span>SETPOINT —</span><span>Δ —</span></div>
+          <div class="telemetry-foot"><span>SCHEMATIC</span><span>NOT EXPERIMENTAL DATA</span></div>
         </div>
       </div>
     </section>
@@ -61,6 +61,10 @@ setText('.brand-english', content.profile.englishName || 'YOUR NAME');
 setText('.hero-name b', name);
 setText('.hero-name > span', content.profile.englishName || 'YOUR NAME');
 setText('.contact-link', text('联系我', 'Contact me'));
+if (name === content.profile.englishName) {
+  document.querySelector('.brand-english').remove();
+  document.querySelector('.hero-name > span').remove();
+}
 setText('[data-field]', content.profile.field);
 setText('[data-headline-first]', content.profile.headline[0]);
 setText('[data-headline-second]', content.profile.headline[1]);
@@ -72,12 +76,12 @@ setText('[data-specialization]', `↳ ${content.profile.degreeEnglish}`);
 setText('[data-location]', content.profile.location);
 setText('.hero-hint-label', text('提示', 'TIP'));
 setText('.hero-hint-copy', text('点击探索页面可交互内容，查看更多细节', 'Click interactive content to explore more details'));
-setText('.materials-fab', text('资料清单 · 内容待补充 ↗', 'Materials checklist · Draft ↗'));
+setText('.materials-fab', text('资料清单 · 素材待补充 ↗', 'Materials checklist · Assets pending ↗'));
 document.querySelector('.materials-fab').hidden = !content.draft;
 
 const navigation = [
-  ['top', '首页', 'Home'], ['projects', '项目', 'Projects'], ['experience', '实习', 'Internship'],
-  ['education', '教育', 'Education'], ['awards', '成果荣誉', 'Honors'], ['skills', '综合能力', 'Beyond engineering'], ['contact', '联系', 'Contact'],
+  ['top', '首页', 'Home'], ['projects', '项目', 'Projects'], ['experience', '工作实习', 'Experience'],
+  ['education', '教育', 'Education'], ['awards', '研究成果', 'Research'], ['skills', '综合能力', 'Beyond engineering'], ['contact', '联系', 'Contact'],
 ];
 const nav = document.querySelector('.topbar nav');
 nav.setAttribute('aria-label', text('页面导航', 'Page navigation'));

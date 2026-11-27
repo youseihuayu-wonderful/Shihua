@@ -2,12 +2,12 @@ function checklist(language) {
   const en = language === 'en';
   const text = (zh, english) => en ? english : zh;
   return [
-    { title: text('姓名与个人简介', 'Name and introduction'), items: [text('中英文姓名、专业方向、个人简介', 'Chinese / English name, field and introduction'), text('照片已收到，不会修改五官', 'Your photograph is received; facial features are preserved')] },
-    { title: text('教育与课程', 'Education and courses'), items: [text('学校、学位、专业、时间、GPA 与课程', 'Institutions, degrees, dates, GPA and courses'), text('成绩单可选，先遮挡不应公开的信息', 'Transcript optional; redact private information first')] },
-    { title: text('代表项目与实习', 'Projects and experience'), items: [text('背景、你的角色、方法、结果、实拍或视频', 'Background, your role, methods, results, photos or video'), text('区分已完成与计划，不编造数据', 'Separate completed work from plans; no invented metrics')] },
-    { title: text('荣誉与证书', 'Awards and certificates'), items: [text('奖项名称、级别、年份、证书原图', 'Award titles, levels, dates and certificate images'), text('说明个人贡献，遮挡他人的信息', 'Explain your contribution and redact others’ information')] },
-    { title: text('PPT 与作品', 'Presentations and work'), items: [text('PPT、PDF 或按顺序导出的页面图片', 'PPT, PDF or ordered slide images'), text('说明作品主题、用途和你负责的部分', 'Explain the topic, use and your contribution')] },
-    { title: text('摄影、简历与联系', 'Photography, resume and contact'), items: [text('摄影原图、简历 PDF、愿意公开的主页', 'Photo originals, resume PDF and public profiles'), text('邮箱与 Boston, MA 已接入', 'Your email and Boston, MA are already connected')] },
+    { title: text('姓名与个人简介', 'Name and introduction'), items: [text('英文姓名 Shihua Yu、照片与简历已接入', 'Shihua Yu, your photograph and resume are connected'), text('中文姓名或希望展示的称呼尚待确认', 'Your Chinese name or preferred display name is still to be confirmed')] },
+    { title: text('教育补充资料', 'Additional education materials'), items: [text('两段教育、学位及简历中的时间已填写', 'Both degrees and their resume dates are filled in'), text('GPA、课程清单和成绩单可选；提供前请遮挡隐私', 'GPA, course list and transcript are optional; redact private information first')] },
+    { title: text('项目与工作影像', 'Project and work visuals'), items: [text('项目与四段工作／实习文字已根据简历填写', 'Project descriptions and four work / internship roles are filled from your resume'), text('待补截图、演示视频及可公开的项目或贡献链接', 'Screenshots, demo videos and public project or contribution links are still needed')] },
+    { title: text('研究、荣誉与证书', 'Research, awards and certificates'), items: [text('两篇研究预印本的题目、作者与 arXiv 链接已接入', 'Both research preprint titles, authors and arXiv links are connected'), text('简历未列出奖项；如需展示，请提供真实名称、年份和证书', 'No awards are listed in the resume; provide actual titles, years and certificates if you wish to display them')] },
+    { title: text('PPT 与演示作品', 'Presentations'), items: [text('待补 PPT、PDF 或按顺序导出的演示页面', 'PPT, PDF or ordered presentation images are still needed'), text('简历 PDF 不会冒充项目演示作品', 'The resume PDF is not presented as project presentation work')] },
+    { title: text('摄影、兴趣与联系', 'Photography, interests and contact'), items: [text('邮箱、电话、LinkedIn、GitHub 与 Boston, MA 已接入', 'Email, phone, LinkedIn, GitHub and Boston, MA are connected'), text('摄影、兴趣和音乐作品按你愿意公开的内容补充', 'Add photography, interests and music only if you want to share them publicly')] },
   ];
 }
 
@@ -17,8 +17,8 @@ function createMaterials(content) {
   dialog.className = 'materials-dialog';
   dialog.setAttribute('aria-labelledby', 'materials-title');
   dialog.innerHTML = `<div class="materials-inner"><header class="materials-header"><div><p class="eyebrow">YOUR MATERIALS / PERSONAL PORTFOLIO</p><h2 id="materials-title"></h2></div><button class="materials-close" type="button" aria-label="${text('关闭资料清单', 'Close checklist')}">×</button></header><p class="materials-intro"></p><div class="materials-grid"></div><p class="materials-privacy"></p><div class="materials-actions"><button class="button button-primary" type="button" data-download-materials></button><button class="button" type="button" data-pause-motion aria-pressed="false"></button></div><p class="materials-status" role="status"></p></div>`;
-  dialog.querySelector('h2').textContent = text('把参考版式，变成你的个人网站。', 'Make this layout your own.');
-  dialog.querySelector('.materials-intro').textContent = text('可以通过当前聊天分批发资料。未提供的经历与成果保持明确标注，不会用参考站人物的信息代替。', 'Send materials in this chat, in batches if preferred. Missing personal information remains clearly labelled and is never borrowed from the reference person.');
+  dialog.querySelector('h2').textContent = text('主要履历已填写，继续补齐展示素材。', 'Resume details are in. Add your visual materials.');
+  dialog.querySelector('.materials-intro').textContent = text('已根据 Shihua_Yu_Resume.pdf 填写主要履历。下列清单区分已收到的信息与待补素材；你可以通过当前聊天分批提供。', 'The main profile is filled from Shihua_Yu_Resume.pdf. This checklist distinguishes received information from missing materials; you can send the rest in this chat.');
   dialog.querySelector('.materials-privacy').textContent = text('无需密码、账号凭证、身份证件或私人住址。此页面没有上传服务器；只公开你明确同意使用的资料。', 'No passwords, account credentials, identity documents or private street address are needed. This page has no upload server.');
   const entries = checklist(content.language);
   entries.forEach((entry, index) => {

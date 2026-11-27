@@ -228,8 +228,8 @@ export function renderSections({ content, gallery, ppt }) {
   const thirdCopy = element('div', 'project-copy compact');
   const evidence = element('div', 'motor-evidence');
   evidence.setAttribute('role', 'group');
-  evidence.setAttribute('aria-label', text('项目结果图资料', 'Project evidence images'));
-  evidence.append(element('span', 'motor-evidence-label', text('结果图', 'FIGURES')));
+  evidence.setAttribute('aria-label', draft ? text('项目图表资料位，真实证据待提供', 'Project figure slots; real evidence pending') : text('项目结果图资料', 'Project evidence images'));
+  evidence.append(element('span', 'motor-evidence-label', draft ? text('图表资料位', 'FIGURE SLOTS') : text('结果图', 'FIGURES')));
   third.evidence?.forEach((item, index) => {
     const thumb = galleryButton('motor-evidence-thumb', third.title, third.evidence, index);
     thumb.append(image(item, en, draft), element('span', '', String(index + 1).padStart(2, '0')));
@@ -246,7 +246,7 @@ export function renderSections({ content, gallery, ppt }) {
   const summary = element('p', 'experience-summary');
   summary.append(element('span', 'experience-chip', work.type), element('span', 'experience-company', work.company));
   if (work.period) summary.append(element('span', 'experience-date', ` · ${work.period}`));
-  experienceShell.append(heading(text('实习经历', 'Experience'), 'INTERNSHIP / 02', 'experience', summary, true));
+  experienceShell.append(heading(text('工作与实习', 'Experience'), 'EXPERIENCE / 02', 'experience', summary, true));
   const experienceLayout = element('div', 'experience-layout');
   const experiencePhotos = element('div', 'experience-gallery reveal');
   work.photos?.forEach((item, index) => {
@@ -269,6 +269,26 @@ export function renderSections({ content, gallery, ppt }) {
   experienceCopy.append(responsibilities);
   experienceLayout.append(experiencePhotos, experienceCopy);
   experienceShell.append(experienceLayout);
+  if (work.additionalRoles?.length) {
+    const chronology = element('ol', 'experience-chronology');
+    chronology.setAttribute('aria-label', text('其他工作与实习经历', 'Additional work and internships'));
+    work.additionalRoles.forEach((role) => {
+      const entry = element('li');
+      const card = element('article', 'experience-role');
+      const details = element('div', 'experience-role-meta');
+      details.append(element('p', '', role.type), element('p', '', role.period));
+      if (role.location) details.append(element('p', '', role.location));
+      const copy = element('div', 'experience-role-copy');
+      copy.append(element('p', 'experience-role-company', role.company), element('h3', '', role.title));
+      const points = element('ul');
+      role.points.forEach((point) => points.append(element('li', '', point)));
+      copy.append(points);
+      card.append(details, copy);
+      entry.append(card);
+      chronology.append(entry);
+    });
+    experienceShell.append(chronology);
+  }
   experience.append(experienceShell);
 
   const education = section('education', 'section-shell content-section education-section');
@@ -290,7 +310,7 @@ export function renderSections({ content, gallery, ppt }) {
     name.append(schoolName);
     if (school.website) name.append(action(text('院校官网', 'Institution website'), school.website, 'school-website'));
     card.append(brand, name);
-    if (school.ranks) {
+    if (school.ranks?.length) {
       const ranks = element('div', 'school-ranks');
       school.ranks.forEach((rank) => ranks.append(element('span', '', rank)));
       card.append(ranks);
@@ -318,7 +338,7 @@ export function renderSections({ content, gallery, ppt }) {
       schoolRow.append(gpa);
     }
     card.append(schoolRow);
-    if (school.courses) {
+    if (school.courses?.length || school.currentCourse) {
       const courses = element('div', 'course-list');
       school.courses.forEach((course) => courses.append(element('span', '', course)));
       if (school.currentCourse) {
@@ -329,12 +349,12 @@ export function renderSections({ content, gallery, ppt }) {
       card.append(courses);
     }
     if (school.note) card.append(element('p', 'school-note', school.note));
-    if (school.roles) {
+    if (school.roles?.length) {
       const roles = element('div', 'undergrad-roles');
       school.roles.forEach((role) => roles.append(element('span', '', role)));
       card.append(roles);
     }
-    if (school.facts) {
+    if (school.facts?.length) {
       const facts = element('div', 'undergrad-proof');
       school.facts.forEach((fact) => {
         const item = element('div');
@@ -352,6 +372,23 @@ export function renderSections({ content, gallery, ppt }) {
     schools.append(card);
   });
   education.append(schools);
+  if (content.skills.technicalGroups?.length) {
+    const technical = element('section', 'technical-skills');
+    const title = element('h3', '', text('技术能力', 'Technical skills'));
+    title.id = 'technical-skills-title';
+    technical.setAttribute('aria-labelledby', title.id);
+    const grid = element('div', 'technical-grid');
+    content.skills.technicalGroups.forEach((group) => {
+      const card = element('article', 'technical-card');
+      card.append(element('h4', '', en ? group.english : group.label));
+      const items = element('ul');
+      group.items.forEach((item) => items.append(element('li', '', item)));
+      card.append(items);
+      grid.append(card);
+    });
+    technical.append(title, grid);
+    education.append(technical);
+  }
   const coursework = content.coursework;
   const coursePanel = element('section', 'coursework-panel reveal');
   coursePanel.setAttribute('aria-labelledby', 'coursework-title');
@@ -360,7 +397,7 @@ export function renderSections({ content, gallery, ppt }) {
   courseTitle.id = 'coursework-title';
   const courseTitleGroup = element('div');
   courseTitleGroup.append(courseTitle, element('p', 'coursework-course', coursework.course));
-  courseHeading.append(eyebrow('COURSE / RESEARCH RESULTS', 'projects'), courseTitleGroup, element('p', 'coursework-lede', coursework.description));
+  courseHeading.append(eyebrow('RESEARCH / EVALUATION METHODS', 'projects'), courseTitleGroup, element('p', 'coursework-lede', coursework.description));
   const concepts = element('div', 'coursework-concepts');
   coursework.concepts.forEach((concept) => {
     const item = element('span', 'coursework-concept');
@@ -392,10 +429,25 @@ export function renderSections({ content, gallery, ppt }) {
 
   const awards = section('awards', 'section-shell content-section awards-section');
   const awardsSummary = element('div', 'awards-summary');
-  awardsSummary.append(element('span', 'leadership-marker', text('RECOGNITION / 成果记录', 'RECOGNITION / MATERIALS')), element('p', '', text('竞赛、奖学金与评优资料将在这里呈现。当前为资料位，并非真实个人荣誉。', 'Competition, scholarship and recognition materials belong here. Current slots are not personal achievements.')));
-  awards.append(heading(text('成果与荣誉', 'Achievements & recognition'), 'RECOGNITION / 04', 'awards', awardsSummary));
+  awardsSummary.append(element('span', 'leadership-marker', text('研究预印本', 'RESEARCH PREPRINTS')), element('p', '', text('研究手稿与实验方法；以下预印本不代表已获同行评审或录用。', 'Research manuscripts and experimental methods. These preprints do not imply peer review or acceptance.')));
+  awards.append(heading(text('研究与成果', 'Research & outcomes'), 'RESEARCH / 04', 'awards', awardsSummary));
+  if (content.research?.length) {
+    const research = element('div', 'research-grid');
+    content.research.forEach((paper) => {
+      const card = element('article', 'research-card');
+      card.append(element('p', 'research-meta', `${paper.identifier} · ${paper.period}`));
+      const title = element('h3');
+      title.append(action(paper.title, paper.href, 'research-link'));
+      card.append(title, element('p', 'research-authors', paper.authors), element('p', '', paper.summary));
+      const points = element('ul');
+      paper.points.forEach((point) => points.append(element('li', '', point)));
+      card.append(points);
+      research.append(card);
+    });
+    awards.append(research);
+  }
   const awardGrid = element('div', 'award-showcase');
-  content.awards.forEach((award) => {
+  content.awards?.forEach((award) => {
     const card = galleryButton('award-card reveal', award.title, award.images);
     const certificate = element('span', 'certificate-frame');
     certificate.append(image(award.images[0], en, draft));
@@ -403,12 +455,16 @@ export function renderSections({ content, gallery, ppt }) {
     awardGrid.append(card);
   });
   const honors = element('div', 'honor-strip');
-  content.honors.forEach((honor) => {
+  content.honors?.forEach((honor) => {
     const item = element('div');
     item.append(element('strong', '', honor.value), element('span', '', honor.label));
     honors.append(item);
   });
-  awards.append(awardGrid, honors);
+  if (content.awards?.length) awards.append(awardGrid);
+  if (content.honors?.length) awards.append(honors);
+  if (!content.awards?.length && !content.honors?.length) {
+    awards.append(element('p', 'materials-note', text('简历未提供奖项或荣誉资料，因此不展示证书或荣誉记录。', 'No award or honor materials were supplied in the resume; no certificates or recognition records are shown.')));
+  }
 
   const skills = section('skills', 'communication-section');
   const skillsShell = element('div', 'section-shell');
@@ -448,7 +504,7 @@ export function renderSections({ content, gallery, ppt }) {
   const interestLabel = element('span', 'interest-label', text('兴趣爱好', 'INTERESTS'));
   interestLabel.append(element('br'), element('i', '', text('INTERESTS', 'BEYOND WORK')));
   const interestList = element('div', 'interest-list');
-  const photoToggle = button('', text('摄影', 'Photography'));
+  const photoToggle = button('', draft ? text('摄影资料位', 'Photography slots') : text('摄影', 'Photography'));
   photoToggle.setAttribute('aria-expanded', 'false');
   photoToggle.setAttribute('aria-controls', 'photography-gallery');
   interestList.append(photoToggle, action(content.skills.music.label, content.skills.music.href, 'music-link'));
