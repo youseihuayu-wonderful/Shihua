@@ -37,7 +37,7 @@ function createContent(english) {
     language: english ? 'en' : 'zh',
     draft: true,
     profile: {
-      name: 'Shihua Yu', englishName: 'Shihua Yu',
+      name: 'shihua Yu', englishName: 'shihua Yu',
       field: 'ARTIFICIAL INTELLIGENCE · RESEARCH · ENGINEERING',
       headline: text(['让想法', '成为现实'], ['Turn ideas', 'into reality']),
       introduction: text('人工智能研究与工程实践者，现于 Northeastern University 攻读人工智能硕士；2023 年毕业于 University of Washington 计算机科学与工程专业。关注可验证的智能体检索系统、模型评估与可靠的数据工具。', 'AI researcher and engineer pursuing an MS in Artificial Intelligence at Northeastern University, with a BS in Computer Science and Engineering from the University of Washington (2023). My work spans verifiable agentic retrieval, model evaluation, and reliable data tooling.'),

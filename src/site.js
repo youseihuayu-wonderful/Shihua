@@ -2,7 +2,7 @@ function checklist(language) {
   const en = language === 'en';
   const text = (zh, english) => en ? english : zh;
   return [
-    { title: text('姓名与个人简介', 'Name and introduction'), items: [text('英文姓名 Shihua Yu、照片与简历已接入', 'Shihua Yu, your photograph and resume are connected'), text('中文姓名或希望展示的称呼尚待确认', 'Your Chinese name or preferred display name is still to be confirmed')] },
+    { title: text('姓名与个人简介', 'Name and introduction'), items: [text('英文姓名、照片与简历已接入', 'Your English name, photograph and resume are connected'), text('中文姓名可选，目前使用你确认的英文显示名', 'A Chinese name is optional; the site uses your confirmed English display name')] },
     { title: text('教育补充资料', 'Additional education materials'), items: [text('两段教育、学位及简历中的时间已填写', 'Both degrees and their resume dates are filled in'), text('GPA、课程清单和成绩单可选；提供前请遮挡隐私', 'GPA, course list and transcript are optional; redact private information first')] },
     { title: text('项目与工作影像', 'Project and work visuals'), items: [text('项目与四段工作／实习文字已根据简历填写', 'Project descriptions and four work / internship roles are filled from your resume'), text('待补截图、演示视频及可公开的项目或贡献链接', 'Screenshots, demo videos and public project or contribution links are still needed')] },
     { title: text('研究、荣誉与证书', 'Research, awards and certificates'), items: [text('两篇研究预印本的题目、作者与 arXiv 链接已接入', 'Both research preprint titles, authors and arXiv links are connected'), text('简历未列出奖项；如需展示，请提供真实名称、年份和证书', 'No awards are listed in the resume; provide actual titles, years and certificates if you wish to display them')] },
