@@ -430,7 +430,7 @@ export function renderSections({ content, gallery, ppt }) {
   const awards = section('awards', 'section-shell content-section awards-section');
   const awardsSummary = element('div', 'awards-summary');
   awardsSummary.append(element('span', 'leadership-marker', text('研究预印本', 'RESEARCH PREPRINTS')), element('p', '', text('研究手稿与实验方法；以下预印本不代表已获同行评审或录用。', 'Research manuscripts and experimental methods. These preprints do not imply peer review or acceptance.')));
-  awards.append(heading(text('研究与成果', 'Research & outcomes'), 'RESEARCH / 04', 'awards', awardsSummary));
+  awards.append(heading(text('研究与荣誉', 'Research & honors'), 'RESEARCH / 04', 'awards', awardsSummary));
   if (content.research?.length) {
     const research = element('div', 'research-grid');
     content.research.forEach((paper) => {
@@ -448,10 +448,14 @@ export function renderSections({ content, gallery, ppt }) {
   }
   const awardGrid = element('div', 'award-showcase');
   content.awards?.forEach((award) => {
-    const card = galleryButton('award-card reveal', award.title, award.images);
-    const certificate = element('span', 'certificate-frame');
-    certificate.append(image(award.images[0], en, draft));
-    card.append(certificate, element('span', 'award-level', award.level), element('h3', '', award.title), element('p', '', award.description));
+    const hasImages = Boolean(award.images?.length);
+    const card = hasImages ? galleryButton('award-card reveal', award.title, award.images) : element('article', 'award-card award-card-text reveal');
+    if (hasImages) {
+      const certificate = element('span', 'certificate-frame');
+      certificate.append(image(award.images[0], en, draft));
+      card.append(certificate);
+    }
+    card.append(element('span', 'award-level', award.level), element('h4', '', award.title), element('p', '', award.description));
     awardGrid.append(card);
   });
   const honors = element('div', 'honor-strip');
@@ -460,7 +464,15 @@ export function renderSections({ content, gallery, ppt }) {
     item.append(element('strong', '', honor.value), element('span', '', honor.label));
     honors.append(item);
   });
-  if (content.awards?.length) awards.append(awardGrid);
+  if (content.awards?.length) {
+    const panel = section('awards-honors', 'awards-panel');
+    const title = element('h3', 'awards-subheading', text('荣誉与奖励', 'Awards & Honors'));
+    title.id = 'awards-honors-title';
+    panel.setAttribute('aria-labelledby', title.id);
+    awardGrid.style.setProperty('--award-columns', String(Math.min(content.awards.length, 4)));
+    panel.append(title, awardGrid);
+    awards.append(panel);
+  }
   if (content.honors?.length) awards.append(honors);
   if (!content.awards?.length && !content.honors?.length) {
     awards.append(element('p', 'materials-note', text('简历未提供奖项或荣誉资料，因此不展示证书或荣誉记录。', 'No award or honor materials were supplied in the resume; no certificates or recognition records are shown.')));

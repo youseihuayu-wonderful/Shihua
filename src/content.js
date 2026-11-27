@@ -134,7 +134,19 @@ function createContent(english) {
       support: { ...slot('Groundline 验证图待提供', 'Groundline validation figure pending'), title: text('限定范围的智能体决策验证', 'Scoped agent-decision validation'), kicker: 'SUPPORTING EVALUATION', description: text('Groundline 的 20 个合成案例覆盖 accept / reject / escalate；不外推为真实场景表现。', 'Groundline’s 20 synthetic cases cover accept/reject/escalate decisions; results are not generalized to real-world performance.') },
       source: text('方法与数据集名称来自所提供简历。原始图表、截图和实验材料待提供。', 'Methods and dataset names are drawn from the supplied resume. Original figures, screenshots, and experimental materials are pending.'),
     },
-    awards: [], honors: [],
+    awards: [
+      {
+        title: 'Dean’s List', level: 'University of Washington',
+        description: text('本科就读期间，因学业表现获得嘉奖。', 'Recognized for academic achievement during my undergraduate studies.'),
+        images: [],
+      },
+      {
+        title: 'Graduate Scholarship', level: 'Northeastern University College of Engineering',
+        description: text('获得奖学金，支持人工智能理学硕士阶段的学习。', 'Awarded a scholarship supporting my M.S. in Artificial Intelligence.'),
+        images: [],
+      },
+    ],
+    honors: [],
     skills: {
       technicalGroups: technicalGroups.map((group) => ({ ...group, label: english ? group.english : group.label })),
       headline: text(['以证据沟通，', '在协作中推进。'], ['Communicate with evidence.', 'Build through collaboration.']),

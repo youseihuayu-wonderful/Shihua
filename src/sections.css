@@ -191,7 +191,7 @@
 .coursework-concept .section-icon { display: grid; place-items: center; width: 18px; height: 18px; }
 .coursework-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; margin-top: 28px; }
 .coursework-card { position: relative; display: flex; min-width: 0; flex-direction: column; padding: 12px; overflow: hidden; border: 1px solid var(--line); color: var(--ink); background: rgba(255,255,255,.38); text-align: left; cursor: zoom-in; transition: transform .32s, background .32s, box-shadow .32s, border-color .32s; }
-.coursework-card::after, .award-card::after { content: '↗'; position: absolute; top: 13px; right: 13px; display: grid; place-items: center; width: 23px; height: 23px; border: 1px solid var(--accent); border-radius: 5px 2px 5px 2px; color: #a65f00; background: rgba(255,255,255,.94); font: 700 14px/1 sans-serif; }
+.coursework-card::after, button.award-card::after { content: '↗'; position: absolute; top: 13px; right: 13px; display: grid; place-items: center; width: 23px; height: 23px; border: 1px solid var(--accent); border-radius: 5px 2px 5px 2px; color: #a65f00; background: rgba(255,255,255,.94); font: 700 14px/1 sans-serif; }
 .coursework-figure { display: grid; place-items: center; width: 100%; overflow: hidden; border: 1px solid rgba(16,19,23,.11); background: #f7f6f1; aspect-ratio: 1.1/1; }
 .coursework-figure img { width: 100%; height: 100%; object-fit: contain; transition: transform .55s, filter .3s; }
 .coursework-kicker { display: block; margin-top: 15px; color: #8a6a27; font: 700 9px/1.2 monospace; letter-spacing: .085em; }
@@ -206,7 +206,9 @@
 .coursework-support small { margin-top: 3px; color: var(--muted); font-size: 12px; line-height: 1.35; }
 .coursework-support-arrow { color: #a65f00; }
 .coursework-source-note { margin: 16px 0 0; padding-left: 10px; border-left: 2px solid rgba(255,176,0,.72); color: var(--muted); font-size: 12px; line-height: 1.65; }
-.award-showcase { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 14px; }
+.awards-panel { margin-top: 42px; }
+.awards-subheading { margin: 0 0 20px; font-size: clamp(1.5rem,3vw,2rem); line-height: 1.2; letter-spacing: -.04em; }
+.award-showcase { display: grid; grid-template-columns: repeat(var(--award-columns,4),minmax(0,1fr)); gap: 14px; }
 .awards-section .section-heading h2 { font-size: clamp(2.8rem,4.4vw,4.8rem); }
 .awards-section .section-heading .eyebrow { flex-wrap: nowrap; white-space: nowrap; }
 .awards-summary { align-self: end; }
@@ -218,8 +220,13 @@
 .certificate-frame img { width: 100%; height: 100%; object-fit: contain; transition: transform .45s; }
 .award-card:hover .certificate-frame img { transform: scale(1.025); }
 .award-level { padding-inline: 8px; color: #8d959b; font: 700 10px/1 monospace; letter-spacing: .1em; }
-.award-card h3 { min-height: 52px; margin: 17px 8px 9px; font-size: 17px; line-height: 1.35; }
+.award-card h4 { min-height: 52px; margin: 17px 8px 9px; font-size: 17px; line-height: 1.35; }
 .award-card p { margin: 0 8px; color: #6d747a; font-size: 13px; }
+.award-card-text { padding: 28px 24px; border-top: 3px solid var(--accent); cursor: default; overflow-wrap: anywhere; }
+.award-card-text:hover { transform: none; box-shadow: none; }
+.award-card-text .award-level { display: block; padding: 0; color: #9a6b00; font-size: 11px; line-height: 1.5; letter-spacing: .06em; }
+.award-card-text h4 { min-height: 0; margin: 16px 0 12px; font-size: clamp(1.35rem,2vw,1.8rem); }
+.award-card-text p { margin: 0; font-size: 15px; }
 .honor-strip { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); margin-top: 16px; border: 1px solid var(--line); }
 .honor-strip > div { padding: 25px; border-right: 1px solid var(--line); }
 .honor-strip > div:last-child { border-right: 0; }
