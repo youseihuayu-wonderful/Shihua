@@ -104,7 +104,7 @@ portrait.src = content.profile.portrait;
 portrait.alt = content.profile.portraitAlt || text('个人肖像', 'Personal portrait');
 const logo = document.querySelector('.hero-school-mark');
 logo.src = content.profile.schoolLogo;
-logo.alt = text('院校或机构标识，资料待补充', 'Institution logo, materials pending');
+logo.alt = content.profile.schoolLogoAlt;
 const nameWords = (content.profile.englishName || 'YOUR NAME').toUpperCase().split(/\s+/);
 document.querySelectorAll('.portrait-type span').forEach((node, index) => { node.textContent = index === 0 ? nameWords[0] : nameWords.slice(1).join(' '); });
 content.profile.facts.forEach((fact) => {
