@@ -227,11 +227,13 @@ export function renderSections({ content, gallery, ppt }) {
   loop.append(loopLabel, plot, legend);
   const thirdCopy = element('div', 'project-copy compact');
   const evidence = element('div', 'motor-evidence');
+  evidence.style.setProperty('--evidence-count', String(third.evidence.length));
   evidence.setAttribute('role', 'group');
-  evidence.setAttribute('aria-label', draft ? text('项目图表资料位，真实证据待提供', 'Project figure slots; real evidence pending') : text('项目结果图资料', 'Project evidence images'));
-  evidence.append(element('span', 'motor-evidence-label', draft ? text('图表资料位', 'FIGURE SLOTS') : text('结果图', 'FIGURES')));
+  evidence.setAttribute('aria-label', text('机械臂仿真截图', 'Robotic-arm simulation screenshots'));
+  evidence.append(element('span', 'motor-evidence-label', text('仿真截图', 'FIGURES')));
   third.evidence?.forEach((item, index) => {
     const thumb = galleryButton('motor-evidence-thumb', third.title, third.evidence, index);
+    thumb.setAttribute('aria-label', text('查看截图：', 'View screenshot: ') + item.caption);
     thumb.append(image(item, en, draft), element('span', '', String(index + 1).padStart(2, '0')));
     evidence.append(thumb);
   });

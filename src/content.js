@@ -74,11 +74,16 @@ function createContent(english) {
         tags: ['PyTorch', 'MONAI', 'Swin Transformer', 'Dice / HD95', 'MC-Dropout'],
       },
       {
-        id: 'project-03', number: '03', type: text('WinGs Robotics 实习项目', 'WinGs Robotics internship project'), status: text('验证材料待提供', 'Supporting materials pending'), period: text('2023.06–2023.08', 'Jun.–Aug. 2023'),
+        id: 'project-03', number: '03', type: text('WinGs Robotics 实习项目', 'WinGs Robotics internship project'), status: text('MuJoCo 仿真截图', 'MuJoCo simulation screenshots'), period: text('2023.06–2023.08', 'Jun.–Aug. 2023'),
         title: text('机械臂控制与 React 3D 仿真', 'Robotic-arm controls & React 3D simulation'),
         summary: text('在 WinGs Robotics 开发 Go 机械臂控制与 React 3D 仿真器，整合传感器及执行日志以支持可重复验证。响应曲线仅为装饰示意，并非机器人实测结果。', 'Developed Go-based robotic-arm controls and a React 3D simulator at WinGs Robotics, integrating sensor and execution logs for repeatable validation. The response curve is decorative, not measured robot performance.'),
         reference: text('装饰示意 · 非实测', 'DECORATIVE · NOT MEASURED'), tags: ['Go', 'React', '3D simulation', 'Sensor / execution logs'],
-        evidence: Array.from({ length: 8 }, (_, index) => slot(`机器人验证图待提供 ${index + 1}`, `Robot validation figure pending ${index + 1}`)),
+        evidence: [
+          { src: './assets/robotics-scene.png', alt: text('MuJoCo 桌面机械臂、物体与打开的抽屉', 'MuJoCo tabletop robot arm, objects and open drawer'), caption: text('场景概览', 'Scene overview') },
+          { src: './assets/robotics-bowl-grasp.png', alt: text('MuJoCo 机械臂夹持碗', 'MuJoCo robot arm grasping a bowl'), caption: text('抓碗与保持', 'Bowl grasp and hold') },
+          { src: './assets/robotics-bottle-transfer.png', alt: text('MuJoCo 机械臂提起瓶子', 'MuJoCo robot arm lifting a bottle'), caption: text('瓶子转移', 'Bottle transfer') },
+          { src: './assets/robotics-drawer-insertion.png', alt: text('MuJoCo 机械臂将杯子放入抽屉', 'MuJoCo robot arm placing a glass inside the drawer'), caption: text('杯子入抽屉', 'Glass drawer insertion') },
+        ],
       },
     ],
     experience: {
