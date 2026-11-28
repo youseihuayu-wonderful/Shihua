@@ -538,17 +538,31 @@ export function renderSections({ content, gallery, ppt }) {
   const photography = element('div', 'photo-gallery');
   photography.id = 'photography-gallery';
   photography.hidden = true;
+  const golfVideo = element('video', 'golf-video');
+  golfVideo.controls = true;
+  golfVideo.playsInline = true;
+  golfVideo.preload = 'metadata';
+  golfVideo.poster = content.skills.golfVideo.poster;
+  golfVideo.src = content.skills.golfVideo.src;
+  golfVideo.setAttribute('aria-label', text('播放高尔夫视频', 'Play golf video'));
+  const golfVideoFigure = element('figure');
+  golfVideoFigure.append(golfVideo, element('figcaption', '', content.skills.golfVideo.caption));
+  photography.append(golfVideoFigure);
   content.skills.photos.forEach((photo, index) => {
     const figure = element('figure');
-    figure.style.animationDelay = `${index * 60}ms`;
+    figure.style.animationDelay = `${(index + 1) * 60}ms`;
     const photoButton = galleryButton('photography-button', text('高尔夫', 'Golf'), content.skills.photos, index);
     photoButton.append(image(photo, en, draft));
-    figure.append(photoButton, element('figcaption', '', slotLabel(photo, `Golf photo pending ${index + 1}`)));
+    figure.append(photoButton, element('figcaption', '', slotLabel(photo, `Golf photo pending ${index + 2}`)));
     photography.append(figure);
+  });
+  photography.addEventListener('click', (event) => {
+    if (event.target.closest('.photography-button')) golfVideo.pause();
   });
   photoToggle.addEventListener('click', () => {
     photography.hidden = !photography.hidden;
     photoToggle.setAttribute('aria-expanded', String(!photography.hidden));
+    if (photography.hidden) golfVideo.pause();
   });
   interests.append(interestLabel, interestList, photography);
   skillsShell.append(communication, interests);

@@ -270,6 +270,7 @@
 .photo-gallery figure { position: relative; margin: 0; overflow: hidden; border: 1px solid rgba(0,0,0,.28); background: rgba(255,255,255,.12); animation: section-gallery-in .45s ease both; }
 .photography-button { display: block; width: 100%; padding: 0; border: 0; background: transparent; cursor: zoom-in; }
 .photo-gallery img { width: 100%; object-fit: cover; aspect-ratio: 1.45; }
+.golf-video { display: block; width: 100%; aspect-ratio: 1.45; object-fit: contain; background: #090c0f; }
 .photo-gallery figcaption { padding: 7px 9px; font: 10px/1.2 monospace; }
 @keyframes section-gallery-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 .contact-section { margin: 0; padding: 0; color: var(--white); background: var(--night); }

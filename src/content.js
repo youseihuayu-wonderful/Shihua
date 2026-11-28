@@ -172,7 +172,12 @@ function createContent(english) {
       decks: [11, 10].map((count, index) => ({ id: `ppt-0${index + 1}`, title: text(`演示材料待提供 ${index + 1}`, `Presentation materials pending ${index + 1}`), subtitle: text('版式示意 · 非真实个人作品', 'Layout illustration · not an actual personal work'), cover: './assets/slide-slot.svg', draft: true, slides: slideSlots(count, english) })),
       interests: [],
       music: { label: text('音乐／作品未提供', 'Music / personal work not provided'), href: '' },
-      photos: Array.from({ length: 4 }, (_, index) => slot(`高尔夫照片待提供 ${index + 1}`, `Golf photo pending ${index + 1}`)),
+      golfVideo: {
+        src: './assets/golf-01.mp4',
+        poster: './assets/golf-01-poster.jpg',
+        caption: text('高尔夫视频 · 点击播放', 'Golf video · play'),
+      },
+      photos: Array.from({ length: 3 }, (_, index) => slot(`高尔夫照片待提供 ${index + 2}`, `Golf photo pending ${index + 2}`)),
     },
     contact: {
       heading: text('期待与您交流。', 'Let’s connect.'),
