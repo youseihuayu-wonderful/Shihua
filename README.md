@@ -50,7 +50,7 @@ npm run preview
 
 用户人像经本地前景分离处理，未修改五官，上传原图未覆盖；站点只包含去背景后的裁切图。其余使用 `ambient-loop.mp4` 的区域仍为本项目生成的 8 秒抽象动态示意，不是实拍。收到 PPT、证书及其他个人实拍后按配置替换。
 
-首页使用与用户指定示例相同的[东北大学红 N／白字横版标识](https://raw.githubusercontent.com/Griffin-OS/cai-qiaofeng-portfolio/main/assets/northeastern-hero.png)，本地文件为 `public/assets/northeastern-hero.png`。Northeastern 教育卡片另使用用户直接提供的 `public/assets/northeastern-education.png`，保留原图比例；其他教育卡片的院校标识未改。`schoolLogoAlt` 提供首页标识对应的中英文替代文本。
+首页使用与用户指定示例相同的[东北大学红 N／白字横版标识](https://raw.githubusercontent.com/Griffin-OS/cai-qiaofeng-portfolio/main/assets/northeastern-hero.png)，本地文件为 `public/assets/northeastern-hero.png`。Northeastern 教育卡片复用这一透明底标识，不再显示截图中的深色底板与背景大字；原始 `northeastern-education.png` 保留为资料，不再用于页面。其他教育卡片的院校标识未改。`schoolLogoAlt` 提供首页标识对应的中英文替代文本。
 
 页面中的“资料清单”可下载 TXT；资料通过当前聊天分批提供，没有上传服务器、登录或数据库。无需密码、账号凭证、身份证件或私人住址。
 
