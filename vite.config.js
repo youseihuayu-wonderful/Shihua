@@ -16,8 +16,8 @@ export default defineConfig({
     name: 'portfolio-metadata',
     transformIndexHtml(html, context) {
       const content = context.filename.endsWith('en.html') ? englishContent : siteContent;
-      const name = content.profile.name;
-      const title = `${name} · ${content.language === 'en' ? 'AI Research & Engineering' : '人工智能研究与工程'}`;
+      const name = content.profile.name || (content.language === 'en' ? 'Your Portfolio' : '个人作品集');
+      const title = `${name}${content.draft ? (content.language === 'en' ? ' · Layout Preview' : ' · 结构预览') : ''}`;
       return html
         .replace(/<title>[^<]*<\/title>/, `<title>${escapeAttribute(title)}</title>`)
         .replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${escapeAttribute(content.profile.introduction)}">`)

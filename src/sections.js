@@ -9,243 +9,569 @@ function element(tag, className, text) {
   return node;
 }
 
-function svgElement(tag, attributes) {
-  const node = document.createElementNS(SVG_NS, tag);
-  Object.entries(attributes).forEach(([name, value]) => node.setAttribute(name, value));
+function button(className, label) {
+  const node = element('button', className, label);
+  node.type = 'button';
   return node;
 }
 
-function link(label, href, className, contact = false) {
-  if (typeof href !== 'string' || /[\r\n]/.test(href)) return null;
-  let url;
+function webHref(value, contact = false) {
+  if (typeof value !== 'string' || /[\r\n]/.test(value)) return null;
   try {
-    url = new URL(href);
+    const url = new URL(value);
+    if (['http:', 'https:'].includes(url.protocol) && url.hostname) return url.href;
+    if (contact && url.protocol === 'mailto:' && /^[^\s@?]+@[^\s@?]+\.[^\s@?]+(?:\?.*)?$/.test(value.slice(7))) return url.href;
+    if (contact && url.protocol === 'tel:' && /^\+?[\d(). -]+$/.test(value.slice(4)) && /\d/.test(value.slice(4))) return url.href;
   } catch {
     return null;
   }
-  const web = url.protocol === 'https:' && Boolean(url.hostname);
-  const email = contact && url.protocol === 'mailto:' && /^[^\s@?]+@[^\s@?]+\.[^\s@?]+$/.test(href.slice(7));
-  const phone = contact && url.protocol === 'tel:' && /^\+?[\d(). -]+$/.test(href.slice(4)) && /\d/.test(href.slice(4));
-  if (!web && !email && !phone) return null;
-  const node = element('a', className, label);
-  node.href = url.href;
-  if (web) {
-    node.target = '_blank';
-    node.rel = 'noopener noreferrer';
+  return null;
+}
+
+function action(label, href, className, contact = false) {
+  const safeHref = webHref(href, contact);
+  const node = safeHref ? element('a', className, label) : button(className, label);
+  if (safeHref) {
+    node.href = safeHref;
+    if (/^https?:/.test(safeHref)) {
+      node.target = '_blank';
+      node.rel = 'noopener noreferrer';
+    }
+  } else {
+    node.dataset.openMaterials = '';
   }
   return node;
 }
 
-function section(id, className, title) {
-  const node = element('section', `focused-section ${className}`);
-  node.id = id;
-  node.setAttribute('aria-labelledby', `${id}-title`);
-  const shell = element('div', 'section-shell');
-  const heading = element('div', 'section-heading focused-heading');
-  const h2 = element('h2', '', title);
-  h2.id = `${id}-title`;
-  heading.append(h2);
-  shell.append(heading);
-  node.append(shell);
-  return { node, shell, heading };
+function icon(kind = 'projects') {
+  const paths = {
+    projects: 'M4 17.5 9.2 12l3 2.6L20 6.5M15.5 6.5H20V11',
+    experience: 'M5 19V8.5l7-4 7 4V19M3 19h18M8 12h8M8 15h8M10 8h4',
+    education: 'M4 5.5c3.5-1.4 6.1-.8 8 1.1 1.9-1.9 4.5-2.5 8-1.1v13c-3.2-1.2-5.8-.7-8 1.1-2.2-1.8-4.8-2.3-8-1.1ZM12 6.6v13',
+    awards: 'M8 5h8v5a4 4 0 0 1-8 0ZM8 7H4v2a4 4 0 0 0 4 4M16 7h4v2a4 4 0 0 1-4 4M12 14v5M8 20h8',
+    skills: 'M4 5h16v12H4ZM8 21l4-4 4 4M8 9h8M8 13h5',
+    contact: 'M4 5h16v14H4ZM4 6l8 7 8-7',
+  };
+  const wrap = element('span', 'section-icon');
+  wrap.setAttribute('aria-hidden', 'true');
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  const path = document.createElementNS(SVG_NS, 'path');
+  path.setAttribute('d', paths[kind] || paths.projects);
+  svg.append(path);
+  wrap.append(svg);
+  return wrap;
 }
 
-function projectHeader(project) {
-  const header = element('header', 'case-header');
-  const meta = element('div', 'case-meta');
-  meta.append(element('p', '', project.domain), element('p', '', project.period));
-  header.append(meta, element('h3', '', project.title));
-  return header;
-}
-
-function list(items, className) {
-  const node = element('ul', className);
-  items.forEach((item) => node.append(element('li', '', item)));
+function eyebrow(label, kind) {
+  const node = element('p', 'eyebrow section-eyebrow');
+  node.append(icon(kind), document.createTextNode(label));
   return node;
 }
 
-function expertsDiagram(diagram, text) {
-  const figure = element('figure', 'method-figure expert-method');
-  figure.dataset.animate = '';
-  figure.setAttribute('aria-label', text('专家模型实验设计', 'Expert-model experimental design'));
-  figure.append(list(diagram.models, 'method-models'));
-  const pool = element('div', 'expert-pool');
-  const dots = element('div', 'expert-dots');
-  dots.setAttribute('aria-hidden', 'true');
-  for (let index = 0; index < diagram.count; index += 1) {
-    const dot = element('span');
-    dot.style.setProperty('--expert-index', index);
-    dots.append(dot);
-  }
-  pool.append(dots, element('p', '', text(`${diagram.count} 个专家`, `${diagram.count} experts`)));
-  figure.append(pool, list(diagram.objectives, 'method-objectives'), list(diagram.datasets, 'method-datasets'));
-  const caption = element('figcaption', 'method-evaluation');
-  caption.append(element('p', '', diagram.evaluation), element('p', 'method-tradeoff', diagram.tradeoff));
-  figure.append(caption);
-  return figure;
+function heading(title, label, kind, summary, light = false) {
+  const node = element('div', `section-heading reveal${light ? ' light' : ''}`);
+  const h2 = element('h2');
+  const split = Math.max(0, title.length - 2);
+  h2.append(document.createTextNode(title.slice(0, split)), element('span', 'accent-char', title.slice(split, split + 1)), document.createTextNode(title.slice(split + 1)));
+  node.append(eyebrow(label, kind), h2);
+  if (summary) node.append(typeof summary === 'string' ? element('p', '', summary) : summary);
+  return node;
 }
 
-function stateDiagram(diagram, text) {
-  const figure = element('figure', 'method-figure state-method');
-  figure.dataset.animate = '';
-  figure.setAttribute('aria-label', text('实验因素与观测结果', 'Experimental factors and observed outcomes'));
-  const inputs = list(diagram.inputs, 'state-factors');
-  const center = element('div', 'state-center');
-  const stateMark = element('span', 'state-mark');
-  stateMark.setAttribute('aria-hidden', 'true');
-  for (let index = 0; index < 3; index += 1) stateMark.append(element('i'));
-  center.append(stateMark, element('strong', '', diagram.center));
-  const outputs = list(diagram.outputs, 'state-outcomes');
-  figure.append(inputs, center, outputs);
-  return figure;
+function image(item, english, draft) {
+  const node = element('img');
+  node.src = item.src;
+  node.alt = english && draft && item.src.includes('-slot.svg') ? 'Clearly labelled material slot; not a personal achievement' : item.alt || item.caption || '';
+  node.loading = 'lazy';
+  node.decoding = 'async';
+  return node;
 }
 
-export function renderSections({ content }) {
+export function renderSections({ content, gallery, ppt }) {
   const root = document.getElementById('sections-root');
   if (!root) throw new Error('Missing #sections-root');
-  const text = (zh, en) => content.language === 'en' ? en : zh;
+  const en = content.language === 'en';
+  const text = (zh, english) => en ? english : zh;
+  const draft = Boolean(content.draft);
+  const slotLabel = (item, fallback) => en && draft && item.src?.includes('-slot.svg') ? fallback : item.caption || item.alt || fallback;
+  const galleryItems = (items) => items.map((item, index) => ({
+    src: item.src,
+    alt: en && draft && item.src?.includes('-slot.svg') ? `Material slot ${index + 1}; not personal evidence` : item.alt || '',
+    caption: slotLabel(item, `Material slot ${String(index + 1).padStart(2, '0')}`),
+  }));
+  const galleryButton = (className, title, items, index = 0) => {
+    const node = button(className);
+    node.setAttribute('aria-label', text(`查看 ${title}`, `View ${title}`));
+    node.addEventListener('click', () => gallery.open({ title, items: galleryItems(items), index, opener: node }));
+    return node;
+  };
+  const section = (id, className) => {
+    const node = element('section', className);
+    node.id = id;
+    return node;
+  };
+  const tags = (values) => {
+    const node = element('div', 'tag-row');
+    values?.forEach((value) => node.append(element('span', '', value)));
+    return node;
+  };
+  const meta = (project, number) => {
+    const node = element('div', 'project-meta');
+    node.append(element('span', 'project-type-label', project.type));
+    if (project.status) node.append(element('span', 'status-chip', project.status));
+    if (number || project.period) node.append(element('span', '', number || project.period));
+    return node;
+  };
+  const ambient = (className, source, poster) => {
+    const video = element('video', className);
+    video.dataset.backgroundVideo = '';
+    if (source) video.dataset.src = source;
+    if (poster) video.poster = poster;
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.preload = 'none';
+    video.tabIndex = -1;
+    video.setAttribute('aria-hidden', 'true');
+    return video;
+  };
+  const videoNote = () => {
+    const note = element('p', 'ambient-note');
+    const status = element('span', 'ambient-status', text('静态预览', 'Poster preview'));
+    status.dataset.videoStatus = '';
+    status.setAttribute('role', 'status');
+    note.append(status);
+    if (draft) note.append(document.createTextNode(text(' · 合成氛围影像 / 资料位，非个人实拍', ' · Synthetic ambient / placeholder, not personal footage')));
+    return note;
+  };
 
-  const projects = section('projects', 'focused-projects', text('工程项目', 'Selected work'));
-  const cases = element('div', 'focused-cases');
-  const retrieval = content.projects.retrieval;
-  const groundline = element('article', 'groundline-case reveal');
-  groundline.append(projectHeader(retrieval));
-  const workflow = element('ol', 'groundline-workflow');
-  workflow.dataset.animate = '';
-  workflow.setAttribute('aria-label', text('检索、校验与决策流程', 'Retrieval, verification and decision workflow'));
-  retrieval.stages.forEach((stage, index) => {
-    const item = element('li', 'workflow-stage');
-    const marker = element('span', 'workflow-marker', String(index + 1).padStart(2, '0'));
-    marker.setAttribute('aria-hidden', 'true');
-    const copy = element('div');
-    copy.append(element('h4', '', stage.title), element('p', '', stage.detail));
-    item.append(marker, copy);
-    workflow.append(item);
-  });
-  const delivery = element('footer', 'groundline-delivery');
-  const validation = element('p', 'case-validation');
-  validation.append(element('strong', '', retrieval.validation.value), element('span', '', retrieval.validation.label));
-  delivery.append(validation, element('p', 'case-delivery', retrieval.delivery));
-  groundline.append(workflow, delivery);
-
-  const segmentation = content.projects.segmentation;
-  const oncoseg = element('article', 'oncoseg-case reveal');
-  oncoseg.append(projectHeader(segmentation));
-  const gauge = element('figure', 'dice-gauge');
-  gauge.dataset.animate = '';
-  const svg = svgElement('svg', { viewBox: '0 0 240 240', 'aria-hidden': 'true', focusable: 'false' });
-  const ring = { cx: 120, cy: 120, r: 100, pathLength: 1 };
-  svg.append(svgElement('circle', { ...ring, class: 'dice-track' }));
-  const score = svgElement('circle', { ...ring, class: 'dice-score' });
-  score.style.setProperty('--dice-value', segmentation.score.value);
-  svg.append(score);
-  const scoreCaption = element('figcaption', 'dice-caption');
-  scoreCaption.append(element('strong', '', segmentation.score.value.toFixed(3)), element('span', '', segmentation.score.label));
-  gauge.append(svg, scoreCaption, element('p', 'dice-scale', text('量表 0–1', 'Scale 0–1')));
-  oncoseg.append(gauge, element('p', 'segmentation-model', segmentation.model));
-  const metrics = element('dl', 'segmentation-metrics');
-  segmentation.metrics.forEach((metric) => {
-    const item = element('div');
-    item.append(element('dt', '', metric.label), element('dd', '', metric.value));
-    metrics.append(item);
-  });
-  oncoseg.append(metrics, list(segmentation.methods, 'segmentation-methods'));
-  cases.append(groundline, oncoseg);
-  projects.shell.append(cases);
-
-  const experience = section('experience', 'focused-experience', text('工作经历', 'Experience'));
-  const roles = element('ol', 'focused-roles');
-  content.experience.forEach((role) => {
-    const item = element('li');
-    const article = element('article', 'focused-role reveal');
-    const meta = element('div', 'role-meta');
-    meta.append(element('p', 'role-period', role.period));
-    if (role.affiliation) meta.append(element('p', 'role-affiliation', role.affiliation));
-    const copy = element('div', 'role-copy');
-    copy.append(element('h3', '', role.company), element('p', 'role-title', role.title), list(role.highlights, 'role-highlights'));
-    if (role.tests?.length) {
-      const tests = element('figure', 'test-volume');
-      tests.dataset.animate = '';
-      tests.append(element('figcaption', '', text('测试通过', 'Tests passing')));
-      const bar = element('div', 'test-volume-bar');
-      bar.setAttribute('aria-hidden', 'true');
-      const counts = element('dl', 'test-volume-counts');
-      const total = role.tests.reduce((sum, test) => sum + test.value, 0);
-      role.tests.forEach((test, index) => {
-        const segment = element('span', `test-segment test-segment-${index + 1}`);
-        segment.style.setProperty('--test-share', `${test.value / total * 100}%`);
-        bar.append(segment);
-        const count = element('div');
-        count.append(element('dt', '', test.label), element('dd', '', test.value));
-        counts.append(count);
-      });
-      tests.append(bar, counts);
-      copy.append(tests);
+  const projects = section('projects', 'section-shell content-section');
+  projects.append(heading(text('工程项目', 'Selected projects'), 'SELECTED WORK / 01', 'projects', text('这些项目记录了从想法出发，完成搭建、调试与验证的过程。', 'From an initial idea through development, testing and verification.')));
+  const [first, second, third] = content.projects;
+  const featured = element('article', 'project project-featured reveal');
+  const firstCopy = element('div', 'project-copy');
+  firstCopy.append(meta(first), element('h3', '', first.title), element('p', '', first.summary));
+  if (first.advisor) {
+    const advisor = element('p', 'project-advisor');
+    advisor.append(element('span', 'advisor-label', text('指导教师 | ', 'Advisor | ')), action(first.advisor.name || first.advisor.label, first.advisor.href, 'advisor-link'));
+    firstCopy.append(advisor);
+  }
+  const detail = element('div', 'project-detail-grid');
+  const points = element('ul', 'project-points');
+  first.points?.forEach((point) => points.append(element('li', '', point)));
+  detail.append(points);
+  if (first.photo) {
+    const photo = galleryButton('project-drone-photo', first.title, [first.photo]);
+    photo.append(image(first.photo, en, draft), element('span', '', draft ? text('实拍资料位 / 01', 'PHOTO SLOT / 01') : text('实拍 / 01', 'PHOTO / 01')));
+    detail.append(photo);
+  }
+  firstCopy.append(detail, tags(first.tags));
+  const map = element('div', 'system-map');
+  map.setAttribute('aria-label', text('项目系统链路图', 'Project system diagram'));
+  first.pipeline?.forEach((item, index) => {
+    if (index) {
+      const connector = element('div', 'map-link');
+      connector.setAttribute('aria-hidden', 'true');
+      connector.append(element('span'));
+      map.append(connector);
     }
-    article.append(meta, copy);
-    item.append(article);
-    roles.append(item);
+    const node = element('div', 'map-node');
+    node.append(element('small', '', item.label), element('strong', '', item.name), element('i', '', item.detail));
+    map.append(node);
   });
-  experience.shell.append(roles);
-
-  const research = section('research', 'focused-research', text('研究', 'Research'));
-  research.heading.append(element('p', 'preprint-marker', text('预印本', 'Preprints')));
-  const papers = element('div', 'focused-papers');
-  content.research.forEach((paper) => {
-    const article = element('article', 'focused-paper reveal');
-    article.append(paper.diagram.kind === 'experts' ? expertsDiagram(paper.diagram, text) : stateDiagram(paper.diagram, text));
-    const citation = element('div', 'paper-citation');
-    const title = element('h3');
-    const paperLink = link(paper.title, paper.href, 'paper-link');
-    title.append(paperLink || document.createTextNode(paper.title));
-    citation.append(title, element('p', 'paper-authors', paper.authors), element('p', 'paper-record', `${paper.identifier} · ${paper.period}`));
-    article.append(citation);
-    papers.append(article);
+  featured.append(element('div', 'project-index', first.number), firstCopy, map);
+  const projectGrid = element('div', 'project-grid');
+  const mediaProject = element('article', 'project project-media reveal');
+  const frame = element('div', 'media-frame');
+  if (second.video) {
+    const video = element('video');
+    video.controls = true;
+    video.playsInline = true;
+    video.preload = 'metadata';
+    video.src = second.video;
+    if (second.poster) video.poster = second.poster;
+    frame.append(video, element('span', 'media-label', text('项目演示 / VIDEO', 'PROJECT VIDEO / DEMO')));
+  } else {
+    const photo = { src: second.poster, alt: text('项目影像资料位，视频与照片待提供', 'Project media slot; your video or photo is pending') };
+    const photoButton = galleryButton('media-photo-slot', text('项目影像资料位', 'Project media slot'), [photo]);
+    photoButton.append(image(photo, en, draft), element('span', 'media-label', text('照片资料位 · 点击查看', 'PHOTO SLOT · OPEN IMAGE')));
+    frame.append(photoButton);
+  }
+  const secondCopy = element('div', 'project-copy compact');
+  const strokes = element('span', 'balance-stroke-fill');
+  strokes.setAttribute('aria-hidden', 'true');
+  secondCopy.append(meta(second, second.number), element('h3', '', second.title), element('p', '', second.summary), tags(second.tags), strokes);
+  mediaProject.append(frame, secondCopy);
+  const codeProject = element('article', 'project project-code reveal');
+  codeProject.dataset.delay = '100';
+  const loop = element('div', 'loop-visual');
+  const loopLabel = element('div', 'loop-label');
+  loopLabel.append(element('span', '', 'ILLUSTRATIVE RESPONSE'), element('b', '', third.reference || text('示意', 'ILLUSTRATION')));
+  const plot = document.createElementNS(SVG_NS, 'svg');
+  plot.setAttribute('viewBox', '0 0 520 220');
+  plot.setAttribute('role', 'img');
+  plot.setAttribute('aria-label', text('装饰响应曲线示意，非实测数据', 'Illustrative response curve, not experimental data'));
+  [['loop-grid', 'M0 44H520M0 88H520M0 132H520M0 176H520M104 0V220M208 0V220M312 0V220M416 0V220'], ['loop-target', 'M0 156H84V62H520'], ['loop-response', 'M0 156H84C100 156 100 32 129 38S157 84 183 67S215 53 244 61S280 65 313 62S360 61 520 62']].forEach(([className, d]) => {
+    const path = document.createElementNS(SVG_NS, 'path');
+    path.setAttribute('class', className);
+    path.setAttribute('d', d);
+    plot.append(path);
   });
-  research.shell.append(papers);
-
-  const education = section('education', 'focused-education', text('教育与荣誉', 'Education & honors'));
-  const schools = element('div', 'focused-schools');
-  schools.id = 'awards-honors';
-  content.education.forEach((school) => {
-    const article = element('article', 'focused-school reveal');
-    article.append(element('p', 'school-period', school.period), element('h3', '', school.institution), element('p', 'school-degree', school.degree));
-    const honor = element('div', 'school-honor');
-    const mark = element('span', 'honor-mark', '✦');
-    mark.setAttribute('aria-hidden', 'true');
-    const copy = element('div');
-    copy.append(element('strong', '', school.honor.title));
-    if (school.honor.detail) copy.append(element('span', '', school.honor.detail));
-    honor.append(mark, copy);
-    article.append(honor);
-    schools.append(article);
+  const legend = element('div', 'loop-legend');
+  [text('目标 · 示意', 'Target · illustration'), text('响应 · 示意', 'Response · illustration')].forEach((label, index) => {
+    const item = element('span');
+    item.append(element('i', index ? 'response-dot' : 'target-dot'), document.createTextNode(label));
+    legend.append(item);
   });
-  education.shell.append(schools);
-
-  const skills = section('skills', 'focused-toolbox', text('工具箱', 'Toolbox'));
-  const toolbox = element('div', 'toolbox-inventory');
-  content.toolbox.forEach((group) => {
-    const row = element('div', 'toolbox-group reveal');
-    row.append(element('h3', '', group.label), list(group.items, 'toolbox-items'));
-    toolbox.append(row);
+  loop.append(loopLabel, plot, legend);
+  const thirdCopy = element('div', 'project-copy compact');
+  const evidence = element('div', 'motor-evidence');
+  evidence.setAttribute('role', 'group');
+  evidence.setAttribute('aria-label', draft ? text('项目图表资料位，真实证据待提供', 'Project figure slots; real evidence pending') : text('项目结果图资料', 'Project evidence images'));
+  evidence.append(element('span', 'motor-evidence-label', draft ? text('图表资料位', 'FIGURE SLOTS') : text('结果图', 'FIGURES')));
+  third.evidence?.forEach((item, index) => {
+    const thumb = galleryButton('motor-evidence-thumb', third.title, third.evidence, index);
+    thumb.append(image(item, en, draft), element('span', '', String(index + 1).padStart(2, '0')));
+    evidence.append(thumb);
   });
-  skills.shell.append(toolbox);
+  thirdCopy.append(meta(third, third.number), element('h3', '', third.title), element('p', '', third.summary), tags(third.tags), evidence);
+  codeProject.append(loop, thirdCopy);
+  projectGrid.append(mediaProject, codeProject);
+  projects.append(featured, projectGrid);
 
-  const contact = section('contact', 'focused-contact', content.contact.heading);
-  const email = link(content.contact.email, `mailto:${content.contact.email}`, 'focused-email', true);
-  if (email) contact.shell.append(email);
-  const contacts = element('ul', 'focused-contact-links');
-  content.contact.links.forEach((item) => {
-    const anchor = link(item.label, item.href, '', true);
-    if (!anchor) return;
-    const entry = element('li');
-    const arrow = element('span', 'contact-arrow', '↗');
-    arrow.setAttribute('aria-hidden', 'true');
-    anchor.append(arrow);
-    entry.append(anchor);
-    contacts.append(entry);
+  const experience = section('experience', 'experience-section');
+  const experienceShell = element('div', 'section-shell');
+  const work = content.experience;
+  const summary = element('p', 'experience-summary');
+  summary.append(element('span', 'experience-chip', work.type), element('span', 'experience-company', work.company));
+  if (work.period) summary.append(element('span', 'experience-date', ` · ${work.period}`));
+  experienceShell.append(heading(text('工作与实习', 'Experience'), 'EXPERIENCE / 02', 'experience', summary, true));
+  const experienceLayout = element('div', 'experience-layout');
+  const experiencePhotos = element('div', 'experience-gallery reveal');
+  work.photos?.forEach((item, index) => {
+    const figure = element('figure', index ? 'gallery-detail' : 'gallery-main');
+    const photo = galleryButton('experience-photo', text('工作影像资料', 'Work image materials'), work.photos, index);
+    photo.append(image(item, en, draft));
+    figure.append(photo, element('figcaption', '', slotLabel(item, `Work photo slot ${index + 1}`)));
+    experiencePhotos.append(figure);
   });
-  contact.shell.append(contacts);
+  const experienceCopy = element('div', 'experience-copy reveal');
+  experienceCopy.dataset.delay = '120';
+  experienceCopy.append(element('h3', '', work.title), element('p', '', work.description));
+  const responsibilities = element('div', 'experience-list');
+  work.points?.forEach((point, index) => {
+    const row = element('div');
+    row.tabIndex = 0;
+    row.append(element('b', '', String(index + 1).padStart(2, '0')), element('span', '', point));
+    responsibilities.append(row);
+  });
+  experienceCopy.append(responsibilities);
+  experienceLayout.append(experiencePhotos, experienceCopy);
+  experienceShell.append(experienceLayout);
+  if (work.additionalRoles?.length) {
+    const chronology = element('ol', 'experience-chronology');
+    chronology.setAttribute('aria-label', text('其他工作与实习经历', 'Additional work and internships'));
+    work.additionalRoles.forEach((role) => {
+      const entry = element('li');
+      const card = element('article', 'experience-role');
+      const details = element('div', 'experience-role-meta');
+      details.append(element('p', '', role.type), element('p', '', role.period));
+      if (role.location) details.append(element('p', '', role.location));
+      const copy = element('div', 'experience-role-copy');
+      copy.append(element('p', 'experience-role-company', role.company), element('h3', '', role.title));
+      const points = element('ul');
+      role.points.forEach((point) => points.append(element('li', '', point)));
+      copy.append(points);
+      card.append(details, copy);
+      entry.append(card);
+      chronology.append(entry);
+    });
+    experienceShell.append(chronology);
+  }
+  experience.append(experienceShell);
 
-  root.replaceChildren(projects.node, experience.node, research.node, education.node, skills.node, contact.node);
+  const education = section('education', 'section-shell content-section education-section');
+  education.append(heading(text('教育与能力', 'Education & capabilities'), 'EDUCATION / 03', 'education'));
+  const schools = element('div', 'education-grid');
+  content.education.forEach((school, index) => {
+    const primary = index === 0;
+    const card = element('article', `school-card reveal ${primary ? 'school-primary' : 'school-undergrad'}`);
+    if (primary) {
+      card.dataset.videoStage = '';
+      card.append(ambient('education-video', school.backgroundVideo, school.poster));
+    }
+    const brand = element('div', primary ? 'school-brand' : 'secondary-school-brand');
+    brand.append(image({ src: school.logo, alt: text('院校标识', 'Institution mark') }, en, draft));
+    const name = element('div', 'school-name-row');
+    const schoolName = element('p', 'school-name');
+    schoolName.append(document.createTextNode(school.institution));
+    if (school.institutionEnglish && !en) schoolName.append(element('span', '', school.institutionEnglish));
+    name.append(schoolName);
+    if (school.website) name.append(action(text('院校官网', 'Institution website'), school.website, 'school-website'));
+    card.append(brand, name);
+    if (school.ranks?.length) {
+      const ranks = element('div', 'school-ranks');
+      school.ranks.forEach((rank) => ranks.append(element('span', '', rank)));
+      card.append(ranks);
+    }
+    const degree = element('h3', '', school.degree);
+    if (school.degreeEnglish && !en) degree.append(element('small', '', school.degreeEnglish));
+    card.append(degree);
+    if (school.focus) card.append(element('p', 'degree-focus', school.focus));
+    const schoolRow = element('div', 'school-row');
+    schoolRow.append(element('span', '', [school.period, school.location].filter(Boolean).join(' · ')));
+    if (primary) {
+      const gpa = element('strong', 'gpa-mark', `GPA ${school.gpa || '—'}`);
+      let transcript;
+      const transcriptLabel = text('成绩单 / TRANSCRIPT', 'TRANSCRIPT');
+      if (Array.isArray(school.transcript) && school.transcript.length) {
+        transcript = galleryButton('transcript-link', transcriptLabel, school.transcript);
+        transcript.textContent = transcriptLabel;
+      } else if (typeof school.transcript === 'string' && /\.(png|jpe?g|webp|svg)(?:[?#]|$)/i.test(school.transcript)) {
+        transcript = galleryButton('transcript-link', transcriptLabel, [{ src: school.transcript, alt: transcriptLabel }]);
+        transcript.textContent = transcriptLabel;
+      } else {
+        transcript = action(school.transcript ? transcriptLabel : text('成绩单资料待补充', 'Transcript materials pending'), school.transcript, 'transcript-link');
+      }
+      gpa.append(transcript);
+      schoolRow.append(gpa);
+    }
+    card.append(schoolRow);
+    if (school.courses?.length || school.currentCourse) {
+      const courses = element('div', 'course-list');
+      school.courses.forEach((course) => courses.append(element('span', '', course)));
+      if (school.currentCourse) {
+        const current = element('span', 'course-current', school.currentCourse);
+        current.append(element('i', '', text('正在修读', 'CURRENT')));
+        courses.append(current);
+      }
+      card.append(courses);
+    }
+    if (school.note) card.append(element('p', 'school-note', school.note));
+    if (school.roles?.length) {
+      const roles = element('div', 'undergrad-roles');
+      school.roles.forEach((role) => roles.append(element('span', '', role)));
+      card.append(roles);
+    }
+    if (school.facts?.length) {
+      const facts = element('div', 'undergrad-proof');
+      school.facts.forEach((fact) => {
+        const item = element('div');
+        item.append(element('strong', '', fact.value), element('span', '', fact.label));
+        facts.append(item);
+      });
+      card.append(facts);
+    }
+    if (school.engagement) {
+      const engagement = element('div', 'engagement-line');
+      engagement.append(element('b', '', text('社会参与', 'PARTICIPATION')), element('span', '', school.engagement));
+      card.append(engagement);
+    }
+    if (primary) card.append(videoNote());
+    schools.append(card);
+  });
+  education.append(schools);
+  if (content.skills.technicalGroups?.length) {
+    const technical = element('section', 'technical-skills');
+    const title = element('h3', '', text('技术能力', 'Technical skills'));
+    title.id = 'technical-skills-title';
+    technical.setAttribute('aria-labelledby', title.id);
+    const grid = element('div', 'technical-grid');
+    content.skills.technicalGroups.forEach((group) => {
+      const card = element('article', 'technical-card');
+      card.append(element('h4', '', en ? group.english : group.label));
+      const items = element('ul');
+      group.items.forEach((item) => items.append(element('li', '', item)));
+      card.append(items);
+      grid.append(card);
+    });
+    technical.append(title, grid);
+    education.append(technical);
+  }
+  const coursework = content.coursework;
+  const coursePanel = element('section', 'coursework-panel reveal');
+  coursePanel.setAttribute('aria-labelledby', 'coursework-title');
+  const courseHeading = element('div', 'coursework-heading');
+  const courseTitle = element('h3', '', coursework.title);
+  courseTitle.id = 'coursework-title';
+  const courseTitleGroup = element('div');
+  courseTitleGroup.append(courseTitle, element('p', 'coursework-course', coursework.course));
+  courseHeading.append(eyebrow('RESEARCH / EVALUATION METHODS', 'projects'), courseTitleGroup, element('p', 'coursework-lede', coursework.description));
+  const concepts = element('div', 'coursework-concepts');
+  coursework.concepts.forEach((concept) => {
+    const item = element('span', 'coursework-concept');
+    item.append(icon('projects'), element('b', '', concept));
+    concepts.append(item);
+  });
+  const courseImages = [...coursework.results, coursework.support].filter(Boolean);
+  const results = element('div', 'coursework-grid');
+  coursework.results.forEach((result, index) => {
+    const card = galleryButton('coursework-card', coursework.title, courseImages, index);
+    const figure = element('span', 'coursework-figure');
+    figure.append(image(result, en, draft));
+    card.append(figure, element('span', 'coursework-kicker', result.kicker), element('strong', '', result.title), element('small', '', result.description));
+    results.append(card);
+  });
+  coursePanel.append(courseHeading, concepts, results);
+  if (coursework.support) {
+    const result = coursework.support;
+    const support = galleryButton('coursework-support', coursework.title, courseImages, coursework.results.length);
+    const thumb = element('span', 'coursework-support-thumb');
+    thumb.append(image(result, en, draft));
+    const copy = element('span');
+    copy.append(element('b', '', result.kicker), element('strong', '', result.title), element('small', '', result.description));
+    support.append(thumb, copy, element('span', 'coursework-support-arrow', '↗'));
+    coursePanel.append(support);
+  }
+  coursePanel.append(element('p', 'coursework-source-note', coursework.source));
+  education.append(coursePanel);
+
+  const awards = section('awards', 'section-shell content-section awards-section');
+  const awardsSummary = element('div', 'awards-summary');
+  awardsSummary.append(element('span', 'leadership-marker', text('研究预印本', 'RESEARCH PREPRINTS')), element('p', '', text('研究手稿与实验方法；以下预印本不代表已获同行评审或录用。', 'Research manuscripts and experimental methods. These preprints do not imply peer review or acceptance.')));
+  awards.append(heading(text('研究与荣誉', 'Research & honors'), 'RESEARCH / 04', 'awards', awardsSummary));
+  if (content.research?.length) {
+    const research = element('div', 'research-grid');
+    content.research.forEach((paper) => {
+      const card = element('article', 'research-card');
+      card.append(element('p', 'research-meta', `${paper.identifier} · ${paper.period}`));
+      const title = element('h3');
+      title.append(action(paper.title, paper.href, 'research-link'));
+      card.append(title, element('p', 'research-authors', paper.authors), element('p', '', paper.summary));
+      const points = element('ul');
+      paper.points.forEach((point) => points.append(element('li', '', point)));
+      card.append(points);
+      research.append(card);
+    });
+    awards.append(research);
+  }
+  const awardGrid = element('div', 'award-showcase');
+  content.awards?.forEach((award) => {
+    const hasImages = Boolean(award.images?.length);
+    const card = hasImages ? galleryButton('award-card reveal', award.title, award.images) : element('article', 'award-card award-card-text reveal');
+    if (hasImages) {
+      const certificate = element('span', 'certificate-frame');
+      certificate.append(image(award.images[0], en, draft));
+      card.append(certificate);
+    }
+    card.append(element('span', 'award-level', award.level), element('h4', '', award.title), element('p', '', award.description));
+    awardGrid.append(card);
+  });
+  const honors = element('div', 'honor-strip');
+  content.honors?.forEach((honor) => {
+    const item = element('div');
+    item.append(element('strong', '', honor.value), element('span', '', honor.label));
+    honors.append(item);
+  });
+  if (content.awards?.length) {
+    const panel = section('awards-honors', 'awards-panel');
+    const title = element('h3', 'awards-subheading', text('荣誉与奖励', 'Awards & Honors'));
+    title.id = 'awards-honors-title';
+    panel.setAttribute('aria-labelledby', title.id);
+    awardGrid.style.setProperty('--award-columns', String(Math.min(content.awards.length, 4)));
+    panel.append(title, awardGrid);
+    awards.append(panel);
+  }
+  if (content.honors?.length) awards.append(honors);
+  if (!content.awards?.length && !content.honors?.length) {
+    awards.append(element('p', 'materials-note', text('简历未提供奖项或荣誉资料，因此不展示证书或荣誉记录。', 'No award or honor materials were supplied in the resume; no certificates or recognition records are shown.')));
+  }
+
+  const skills = section('skills', 'communication-section');
+  const skillsShell = element('div', 'section-shell');
+  const communication = element('div', 'communication-grid');
+  const communicationTitle = element('div', 'communication-title reveal');
+  const skillHeadline = element('h2', '', content.skills.headline[0]);
+  skillHeadline.append(element('br'), element('em', '', content.skills.headline[1]));
+  communicationTitle.append(eyebrow('BEYOND ENGINEERING / 05', 'skills'), skillHeadline);
+  const skillCards = element('div', 'communication-cards reveal');
+  content.skills.cards.forEach((skill, index) => {
+    const card = element('article', index === 0 ? 'communication-ppt' : '');
+    const label = element('span', '', skill.label);
+    label.append(element('br'), document.createTextNode(skill.english));
+    const description = element('p', '', skill.description);
+    if (skill.link) description.append(action(skill.link.label || text('查看作品', 'View work'), skill.link.href, 'skill-credit-link'));
+    card.append(label, element('h3', '', skill.title), description);
+    if (index === 0) {
+      const samples = element('div', 'ppt-samples');
+      content.skills.decks.forEach((deck, deckIndex) => {
+        const sample = button('ppt-sample ppt-sample-ready');
+        sample.setAttribute('aria-label', text(`浏览 ${deck.title}`, `Browse ${deck.title}`));
+        sample.append(image({ src: deck.cover, alt: deck.subtitle }, en, deck.draft), element('span', 'ppt-sample-index', `PPT SAMPLE ${String(deckIndex + 1).padStart(2, '0')}`), element('strong', '', deck.title), element('small', '', deck.draft ? text(`${deck.slides.length} 个结构资料位 · 点击浏览`, `${deck.slides.length} structure slots · Browse`) : text(`${deck.slides.length} 页 · 点击浏览`, `${deck.slides.length} slides · Browse`)), element('i', '', '↗'));
+        const slides = en && deck.draft ? deck.slides.map((slide, slideIndex) => ({
+          ...slide,
+          alt: `Slide structure slot ${slideIndex + 1}; not a personal presentation`,
+          caption: 'Layout material slot · Personal presentation pending',
+        })) : deck.slides;
+        sample.addEventListener('click', () => ppt.open({ title: deck.title, slides, opener: sample, draft: deck.draft }));
+        samples.append(sample);
+      });
+      card.append(samples);
+    }
+    skillCards.append(card);
+  });
+  communication.append(communicationTitle, skillCards);
+  const interests = element('div', 'interest-strip reveal');
+  const interestLabel = element('span', 'interest-label', text('兴趣爱好', 'INTERESTS'));
+  interestLabel.append(element('br'), element('i', '', text('INTERESTS', 'BEYOND WORK')));
+  const interestList = element('div', 'interest-list');
+  const photoToggle = button('', draft ? text('摄影资料位', 'Photography slots') : text('摄影', 'Photography'));
+  photoToggle.setAttribute('aria-expanded', 'false');
+  photoToggle.setAttribute('aria-controls', 'photography-gallery');
+  interestList.append(photoToggle, action(content.skills.music.label, content.skills.music.href, 'music-link'));
+  content.skills.interests.forEach((interest) => interestList.append(element('span', '', interest)));
+  const photography = element('div', 'photo-gallery');
+  photography.id = 'photography-gallery';
+  photography.hidden = true;
+  content.skills.photos.forEach((photo, index) => {
+    const figure = element('figure');
+    figure.style.animationDelay = `${index * 60}ms`;
+    const photoButton = galleryButton('photography-button', text('摄影作品', 'Photography'), content.skills.photos, index);
+    photoButton.append(image(photo, en, draft));
+    figure.append(photoButton, element('figcaption', '', slotLabel(photo, `Photography material slot ${index + 1}`)));
+    photography.append(figure);
+  });
+  photoToggle.addEventListener('click', () => {
+    photography.hidden = !photography.hidden;
+    photoToggle.setAttribute('aria-expanded', String(!photography.hidden));
+  });
+  interests.append(interestLabel, interestList, photography);
+  skillsShell.append(communication, interests);
+  skills.append(skillsShell);
+
+  const contact = section('contact', 'contact-section');
+  const stage = element('div', 'contact-video-stage');
+  stage.dataset.videoStage = '';
+  stage.append(ambient('contact-video', content.contact.video, content.contact.poster));
+  const contactShell = element('div', 'section-shell contact-video-content');
+  const contactHeading = element('div', 'contact-heading reveal');
+  const contactTitle = element('div');
+  contactTitle.append(eyebrow("LET’S CONNECT", 'contact'), element('h2', '', content.contact.heading));
+  const logoRail = element('div', 'contact-logo-rail');
+  content.contact.logos.forEach((logo) => {
+    const item = element('div', 'contact-logo');
+    item.append(image(logo, en, draft));
+    logoRail.append(item);
+  });
+  contactHeading.append(contactTitle, logoRail);
+  const methods = element('div', 'contact-links reveal');
+  content.contact.methods.forEach((method) => {
+    const valid = webHref(method.href, true);
+    const item = action('', method.href, 'contact-method', true);
+    const label = element('small');
+    label.append(icon('contact'), document.createTextNode(method.label));
+    item.append(label, element('strong', '', method.value), element('span', 'contact-action-label', '↗'));
+    if (!valid) {
+      item.append(element('span', 'contact-materials-label', text('资料待补充 · 查看说明', 'Materials pending · View details')));
+      item.setAttribute('aria-label', `${method.label}: ${method.value} — ${text('查看资料说明', 'view material requirements')}`);
+    }
+    methods.append(item);
+  });
+  const contactMeta = element('div', 'contact-meta');
+  contactMeta.append(element('span', '', content.contact.availability), videoNote());
+  contactShell.append(contactHeading, methods, contactMeta);
+  stage.append(contactShell);
+  contact.append(stage);
+  root.replaceChildren(projects, experience, education, awards, skills, contact);
 }

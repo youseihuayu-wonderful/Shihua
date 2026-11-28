@@ -1,60 +1,64 @@
-# shihua Yu · Portfolio
+# 个人作品集 · 黑金参考版
 
-Website: <https://shihua-yu-portfolio.vercel.app/>
-Source: <https://github.com/youseihuayu-wonderful/Shihua>
+当前按用户选择恢复到 UX 改版前的版式（`e066104`）；改版记录仍保留在 Git 历史中。源码：<https://github.com/youseihuayu-wonderful/Shihua>。
 
-A bilingual, black/gold portfolio built with Vite and native HTML, CSS and SVG. Each section owns one part of the story; unavailable media and production-stage instructions are omitted.
+按用户指定的参考站格式独立实现：黑金首屏、分层人像视差、技术词循环滚动、三项目布局、深色工作区与经历时间线、教育与技术能力、研究预印本及可选证书图集、黄色综合能力区、PPT 平铺／逐页预览、摄影展开及背景视频联系区。
 
-## Run
+原先的暖白／蓝色设计与独立项目页已经移除。未使用参考人物的照片、学校、经历、证书或联系方式。已根据用户提供的 `Shihua_Yu_Resume.pdf` 填入 shihua Yu 的中英文简介、两段教育、四段工程／实习经历、AI 与机器人项目、两篇研究预印本、技术技能和公开联系入口，并根据用户补充信息加入两项学术荣誉；用户照片与 Boston, MA 保留。显示名采用用户确认的 `shihua Yu`，论文署名和原简历不改。中文姓名、GPA、课程、证书和作品影像未提供，不作推断。当前作为公开预览提供，保留 `noindex`，待用户核对资料与素材后再开放搜索索引。
 
-Requires Node.js `^20.19.0` or `>=22.12.0`.
+## 本地运行
+
+需要 Node.js `^20.19.0` 或 `>=22.12.0`。
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Development: `http://127.0.0.1:5178/`.
+开发地址默认 `http://127.0.0.1:5178/`。
 
 ```sh
 npm run build
 npm run preview
 ```
 
-Production preview: `http://127.0.0.1:4178/`. Output: `dist/`.
+构建产物在 `dist/`；生产预览默认 `http://127.0.0.1:4178/`。使用相对资源地址，支持静态主机或 GitHub Pages 仓库子路径。`index.html` 是中文版，`en.html` 是英文版；语言入口保留当前章节并播放切换过渡。
 
-## Content ownership
+## 资料与内容
 
-Both languages are generated in `src/content.js`.
+内容集中在 `src/content.js`：
 
-- `profile`: name, focus, portrait, university mark and original resume link.
-- `projects`: Groundline’s workflow and scoped case count; OncoSeg’s measured segmentation results.
-- `experience`: four roles, including robotics work and the open-source test-volume chart.
-- `research`: two preprints, complete citations and compact method diagrams.
-- `education`: degrees with their respective scholarship or Dean’s List recognition.
-- `toolbox`: a single technology and spoken-language inventory.
-- `contact`: email, public profiles, phone and location.
+- `profile`：中英文姓名、方向、两行标题、简介、人像、院校标识、学位、所在地、简历和首屏数据。
+- `projects`：主项目与系统图、视频项目、控制响应示意和结果图集。示意曲线不是实测数据。
+- `experience`、`education`、`coursework`：经历、学校与研究评估方法。`experience.additionalRoles` 展示 featured work 以外的工作时间线；技术技能不是已修课程。
+- `research`：研究预印本的题目、作者、日期和 arXiv 链接。`awards` 已填入用户确认的 Dean’s List（University of Washington）与 Graduate Scholarship（Northeastern University College of Engineering）；未提供年份、金额或证书图片，不作推断。无图片的荣誉显示为文字卡片，有真实证书图片时才提供图集入口。`honors` 暂无额外统计。
+- `skills`：技术表达／协作经历、PPT 图集、兴趣与摄影；`skills.technicalGroups` 保存简历中六类技能与语言，不推断熟练度。
+- `contact`：公开联系入口与背景素材。
+- `englishContent`：同结构英文内容。添加真实中文内容后同步补充对应英文，不保留英文资料指引充当真实介绍。
 
-There is no second biography, results panel, robotics project, honor list or communication résumé. No skill ratings, fabricated benchmarks or unprovided media are displayed.
+图片和 PDF 放在 `public/assets/`，内容路径写成 `./assets/文件名`。普通图集项目为 `{ src, alt, caption }`；PPT 图集使用 `slides` 数组。当前 11／10 页仅是明确标注的结构资料位，不代表用户真实作品页数。
 
-## Motion and accessibility
+简历下载使用 `public/assets/Shihua_Yu_Resume.pdf`，与用户提供的 PDF 保持一致，未修改原文件。简历不是 PPT 演示作品；项目图、PPT、证书和摄影仍需各自的真实素材。研究条目是简历列出的预印本，不表示已通过同行评审；139／267 测试数与项目评估指标是简历中的结果，不是本网站执行的测试结果。
 
-`site.js` observes `.reveal` and `[data-animate]`. `.is-visible` retains entrance state; `.is-in-view` controls visible animation. Off-screen and background animation pauses. Reduced-motion preferences show completed, readable graphics.
+用户人像经本地前景分离处理，未修改五官，上传原图未覆盖；站点只包含去背景后的裁切图。背景视频为本项目生成的 8 秒抽象动态示意，不是波士顿实拍。收到真实背景、实拍、PPT 和证书后按配置替换。
 
-Language links retain the current hash and use native cross-document transitions where supported. Navigation, citations and the resume remain keyboard accessible.
+首页使用与用户指定示例相同的[东北大学红 N／白字横版标识](https://raw.githubusercontent.com/Griffin-OS/cai-qiaofeng-portfolio/main/assets/northeastern-hero.png)，本地文件为 `public/assets/northeastern-hero.png`。只替换 `profile.schoolLogo`；教育卡片与联系区的其他院校占位图没有改动。`schoolLogoAlt` 提供对应的中英文替代文本。
 
-## Evidence and assets
+页面中的“资料清单”可下载 TXT；资料通过当前聊天分批提供，没有上传服务器、登录或数据库。无需密码、账号凭证、身份证件或私人住址。
 
-Figures and dates come from the supplied resume; honors were confirmed by the user. The 139/267 test counts are work-history results, not this website’s own test suite. Research remains labelled as preprints.
+## 公网发布
 
-`public/assets/Shihua_Yu_Resume.pdf` is unchanged. The supplied portrait retains its facial features. The hero uses the requested [Northeastern wordmark](https://raw.githubusercontent.com/Griffin-OS/cai-qiaofeng-portfolio/main/assets/northeastern-hero.png).
+公开预览：<https://shihua-yu-portfolio.vercel.app/>。
 
-## Publish
+站点使用独立的 Vercel 项目 `shihua-yu-portfolio`（scope：`shihuasy-9907s-projects`），没有覆盖既有的 `personal_web` 项目。此地址无需登录，也不依赖本地电脑或预览服务保持运行。首页、中英文切换、标识资源与简历 PDF 下载已通过公网验证。
+
+`vercel.json` 指定 Vite 构建和 `dist` 输出目录；Vercel 会执行 `npm run build`。后续修改后的发布命令：
 
 ```sh
 vercel deploy --prod --yes --project shihua-yu-portfolio --scope shihuasy-9907s-projects
 ```
 
-`vercel.json` runs the Vite build and serves `dist/`. `.vercel` credentials/project binding are excluded from version control. The existing `personal_web` project is untouched.
+本机的 `.vercel` 项目绑定不提交版本库，不需要把账号凭据写入源码。当前 `draft: true` 保留素材提示和 `noindex`；`noindex` 不是访问限制，朋友仍可直接打开公开链接。
 
-`draft: true` preserves the existing `noindex` policy only; it does not restrict public access or display editing controls. Change it only when search indexing is desired.
+后续替换资料指引与示意素材，核对本人贡献、时间、奖项与材料授权。移除证书、成绩单中的无关隐私，确认中英文版本一致。准备好后将顶层 `draft` 改为 `false` 并重新构建发布；构建会更新 HTML 索引标记，并隐藏制作阶段的资料清单入口。
+
