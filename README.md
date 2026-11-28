@@ -40,7 +40,7 @@ npm run preview
 
 东北大学教育卡片的校园背景视频与封面来自[参考站点](https://griffin-os.github.io/cai-qiaofeng-portfolio/#education)：`northeastern-education-loop.mp4` 与 `northeastern-paws-poster.jpg`。保留完整原视频，仅用于第一张教育卡片，不作为本人拍摄或项目成果的证明。
 
-联系页复用[参考站联系区](https://griffin-os.github.io/cai-qiaofeng-portfolio/#contact)的波士顿航拍、封面、Meet Boston 与 Northeastern 标识；背景提取为 24 秒、1280×720、H.264 的循环片段（`boston-contact.mp4`，约 2.6 MB），可见时静音播放，减少动态效果时显示封面。University of Washington 使用[官方品牌资源](https://www.washington.edu/brand/brand-elements/logos/)中的白色堆叠标识；院校图片等比例缩小，不裁切。上述参考素材不作为本人拍摄或项目成果的证明；参考站素材的复用许可未由本项目确认。
+联系页复用[参考站联系区](https://griffin-os.github.io/cai-qiaofeng-portfolio/#contact)的波士顿航拍、封面、Meet Boston 与 Northeastern 标识；背景从原视频 30 秒处提取约 24 秒，避开片头文字，编码为 1280×720、H.264 的循环片段（`boston-contact.mp4`，约 2.8 MB），可见时静音播放，减少动态效果时显示封面。University of Washington 使用[官方品牌资源](https://www.washington.edu/brand/brand-elements/logos/)中的白色堆叠标识；院校图片等比例缩小，不裁切。上述参考素材不作为本人拍摄或项目成果的证明；参考站素材的复用许可未由本项目确认。
 
 机械臂项目已接入用户提供的四张 MuJoCo 仿真截图，按场景概览、抓碗与保持、瓶子转移、杯子入抽屉排序。原图位于 `public/assets/robotics-*.png`；点击可放大，支持按钮与方向键切换，中英文说明同步维护。
 

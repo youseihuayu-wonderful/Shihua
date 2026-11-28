@@ -187,7 +187,7 @@ function createContent(english) {
     },
     contact: {
       heading: text('期待与您交流。', 'Let’s connect.'),
-      video: './assets/boston-contact.mp4', poster: './assets/boston-contact-poster.jpg',
+      video: './assets/boston-contact.mp4?v=20261128-city', poster: './assets/boston-contact-poster.jpg',
       logos: [
         { src: './assets/meet-boston-logo.svg', alt: 'Meet Boston' },
         { src: './assets/northeastern-contact.png', alt: text('美国东北大学', 'Northeastern University') },
