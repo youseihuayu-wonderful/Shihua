@@ -32,7 +32,7 @@ npm run preview
 - `projects`：主项目与系统图、视频项目、控制响应示意和结果图集。示意曲线不是实测数据。
 - `experience`、`education`、`coursework`：经历、学校与研究评估方法。`experience.additionalRoles` 展示 featured work 以外的工作时间线；技术技能不是已修课程。
 - `research`：研究预印本的题目、作者、日期和 arXiv 链接。`awards` 已填入用户确认的 Dean’s List（University of Washington）与 Graduate Scholarship（Northeastern University College of Engineering）；未提供年份、金额或证书图片，不作推断。无图片的荣誉显示为文字卡片，有真实证书图片时才提供图集入口。`honors` 暂无额外统计。
-- `skills`：技术表达／协作经历、PPT 图集及 `GOLF` 个人兴趣。首格使用用户提供的高尔夫视频（`golf-01.mp4`），不重编码，保留完整画面与音频，去除容器元数据并启用 fast-start；封面取自实际视频。原始文件未改动，播放采用原生控件、不自动播放，收起 GOLF 或打开其他图片时暂停。后三格仍为照片待提供，不用图库素材冒充本人照片。`skills.technicalGroups` 保存简历中六类技能与语言，不推断熟练度。
+- `skills`：技术表达／协作经历、PPT 图集及 `GOLF` 个人兴趣。首格使用用户提供的高尔夫视频（`golf-01.mp4`），不重编码，保留完整画面与音频，去除容器元数据并启用 fast-start；封面取自实际视频。原始文件未改动，播放采用原生控件、不自动播放，收起 GOLF 或打开其他图片时暂停。第二格使用用户提供的球场合影（`golf-02.jpg`），缩略图保留完整画面，可点击查看大图；第三、四格仍为照片待提供，不用图库素材冒充本人照片。`skills.technicalGroups` 保存简历中六类技能与语言，不推断熟练度。
 - `contact`：公开联系入口与背景素材。
 - `englishContent`：同结构英文内容。添加真实中文内容后同步补充对应英文，不保留英文资料指引充当真实介绍。
 

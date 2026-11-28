@@ -549,7 +549,7 @@ export function renderSections({ content, gallery, ppt }) {
   golfVideoFigure.append(golfVideo, element('figcaption', '', content.skills.golfVideo.caption));
   photography.append(golfVideoFigure);
   content.skills.photos.forEach((photo, index) => {
-    const figure = element('figure');
+    const figure = element('figure', photo.src.includes('-slot.svg') ? '' : 'golf-photo');
     figure.style.animationDelay = `${(index + 1) * 60}ms`;
     const photoButton = galleryButton('photography-button', text('高尔夫', 'Golf'), content.skills.photos, index);
     photoButton.append(image(photo, en, draft));

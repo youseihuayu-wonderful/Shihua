@@ -177,7 +177,14 @@ function createContent(english) {
         poster: './assets/golf-01-poster.jpg',
         caption: text('高尔夫视频 · 点击播放', 'Golf video · play'),
       },
-      photos: Array.from({ length: 3 }, (_, index) => slot(`高尔夫照片待提供 ${index + 2}`, `Golf photo pending ${index + 2}`)),
+      photos: [
+        {
+          src: './assets/golf-02.jpg',
+          alt: text('蓝天下三人在高尔夫球场合影', 'Three people on a golf course under a blue sky'),
+          caption: text('高尔夫照片 2', 'Golf photo 2'),
+        },
+        ...Array.from({ length: 2 }, (_, index) => slot(`高尔夫照片待提供 ${index + 3}`, `Golf photo pending ${index + 3}`)),
+      ],
     },
     contact: {
       heading: text('期待与您交流。', 'Let’s connect.'),
