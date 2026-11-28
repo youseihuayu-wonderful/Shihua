@@ -38,6 +38,8 @@ npm run preview
 
 图片和 PDF 放在 `public/assets/`，内容路径写成 `./assets/文件名`。普通图集项目为 `{ src, alt, caption }`；PPT 图集使用 `slides` 数组。当前 11／10 页仅是明确标注的结构资料位，不代表用户真实作品页数。
 
+东北大学教育卡片的校园背景视频与封面来自[参考站点](https://griffin-os.github.io/cai-qiaofeng-portfolio/#education)：`northeastern-education-loop.mp4` 与 `northeastern-paws-poster.jpg`。保留完整原视频，不作为本人拍摄或项目成果的证明；素材复用许可未由本项目确认。仅第一张教育卡片使用这些文件，联系区继续使用原有的合成背景。
+
 机械臂项目已接入用户提供的四张 MuJoCo 仿真截图，按场景概览、抓碗与保持、瓶子转移、杯子入抽屉排序。原图位于 `public/assets/robotics-*.png`；点击可放大，支持按钮与方向键切换，中英文说明同步维护。
 
 简历下载使用 `public/assets/Shihua_Yu_Resume.pdf`，与用户提供的 PDF 保持一致，未修改原文件。简历不是 PPT 演示作品；其他项目图、PPT、证书和摄影仍需各自的真实素材。研究条目是简历列出的预印本，不表示已通过同行评审；139／267 测试数与项目评估指标是简历中的结果，不是本网站执行的测试结果。

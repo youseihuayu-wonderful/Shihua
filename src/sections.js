@@ -136,13 +136,13 @@ export function renderSections({ content, gallery, ppt }) {
     video.setAttribute('aria-hidden', 'true');
     return video;
   };
-  const videoNote = () => {
+  const videoNote = (description = text('合成氛围影像 / 资料位，非个人实拍', 'Synthetic ambient / placeholder, not personal footage')) => {
     const note = element('p', 'ambient-note');
     const status = element('span', 'ambient-status', text('静态预览', 'Poster preview'));
     status.dataset.videoStatus = '';
     status.setAttribute('role', 'status');
     note.append(status);
-    if (draft) note.append(document.createTextNode(text(' · 合成氛围影像 / 资料位，非个人实拍', ' · Synthetic ambient / placeholder, not personal footage')));
+    if (draft) note.append(document.createTextNode(` · ${description}`));
     return note;
   };
 
@@ -382,7 +382,7 @@ export function renderSections({ content, gallery, ppt }) {
       engagement.append(element('b', '', text('社会参与', 'PARTICIPATION')), element('span', '', school.engagement));
       card.append(engagement);
     }
-    if (primary) card.append(videoNote());
+    if (primary) card.append(videoNote(text('校园背景视频，非个人实拍', 'Campus background video, not personal footage')));
     schools.append(card);
   });
   education.append(schools);

@@ -123,7 +123,7 @@ function createContent(english) {
     education: [
       {
         institution: text('美国东北大学', 'Northeastern University'), institutionEnglish: 'NORTHEASTERN UNIVERSITY',
-        logo: './assets/northeastern-education.png', website: '', backgroundVideo: './assets/ambient-loop.mp4', poster: './assets/ambient-poster.svg',
+        logo: './assets/northeastern-education.png', website: '', backgroundVideo: './assets/northeastern-education-loop.mp4', poster: './assets/northeastern-paws-poster.jpg',
         degree: text('人工智能理学硕士', 'Master of Science in Artificial Intelligence'), degreeEnglish: 'MS ARTIFICIAL INTELLIGENCE',
         focus: text('人工智能 · 在读', 'Artificial Intelligence · In progress'),
         period: text('2026.09 至今', 'Sep. 2026–Present'), location: '', gpa: '—', transcript: '', ranks: [], courses: [], currentCourse: '',
