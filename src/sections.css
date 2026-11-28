@@ -89,14 +89,19 @@
 .experience-gallery { display: grid; grid-template-columns: 1.5fr .8fr; align-items: end; gap: 14px; }
 .experience-gallery figure { position: relative; margin: 0; overflow: hidden; }
 .experience-photo { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: #182129; cursor: zoom-in; }
-.experience-gallery img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.72); transition: transform .6s, filter .4s; }
-.experience-gallery figure:hover img { transform: scale(1.025); filter: saturate(1); }
+.experience-gallery img { width: 100%; height: 100%; object-fit: contain; transition: transform .6s; }
+.experience-gallery figure:hover img { transform: scale(1.025); }
 .gallery-main { height: 630px; }
 .gallery-detail { height: 390px; }
 .experience-gallery figcaption { position: absolute; left: 0; bottom: 0; max-width: 100%; padding: 12px 16px; color: var(--ink); background: var(--accent); font: 700 11px/1.2 monospace; pointer-events: none; }
 .experience-copy { min-width: 0; padding-top: 28px; }
 .experience-copy h3 { margin: 20px 0; font-size: clamp(1.65rem,2.7vw,2.2rem); line-height: 1.15; overflow-wrap: anywhere; }
 .experience-copy > p { color: #aab0b6; }
+.experience-photo[href] { cursor: pointer; }
+.experience-portfolio-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.experience-portfolio-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 11px 16px; border: 1px solid var(--accent); color: var(--ink); background: var(--accent); font-size: 13px; font-weight: 700; text-align: center; text-decoration: none; transition: transform .2s, background .2s; }
+.experience-portfolio-link.secondary { color: var(--accent-soft); background: transparent; }
+.experience-portfolio-link:hover { transform: translateY(-2px); }
 .experience-list { margin-top: 36px; border-top: 1px solid rgba(255,255,255,.14); }
 .experience-list > div { position: relative; display: grid; grid-template-columns: 45px 1fr; gap: 12px; padding: 17px 0; border-bottom: 1px solid rgba(255,255,255,.14); outline: none; transition: color .35s, background .45s; }
 .experience-list > div::after { content: ''; position: absolute; right: -38px; bottom: -1px; left: -38px; height: 1px; background: linear-gradient(90deg,transparent,rgba(255,176,0,.18) 12%,var(--accent) 28%,var(--accent) 72%,rgba(255,176,0,.18) 88%,transparent); opacity: 0; transform: scaleX(.7); transition: opacity .3s, transform .52s cubic-bezier(.22,.8,.22,1); pointer-events: none; }

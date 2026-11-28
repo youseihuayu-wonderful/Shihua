@@ -42,9 +42,11 @@ npm run preview
 
 简历下载使用 `public/assets/Shihua_Yu_Resume.pdf`，与用户提供的 PDF 保持一致，未修改原文件。简历不是 PPT 演示作品；其他项目图、PPT、证书和摄影仍需各自的真实素材。研究条目是简历列出的预印本，不表示已通过同行评审；139／267 测试数与项目评估指标是简历中的结果，不是本网站执行的测试结果。
 
+开源工程工作区已接入精选作品集，入口为 `public/assets/dataverse-selected-work/index.html`：封面和「查看精选作品集」按钮均在新标签页打开独立 PDF 预览，另有下载入口及原 PR 链接。新版 PDF 为 4 页（概览 + 3 个单页案例），精选 Python 异步兼容、LocalStack 开发／CI、Java／Solr 目录搜索；最后一项明确标注未合并。验证数据来自链接中的 PR／CI 记录，不是本站重新执行的测试。工作区原资料位已替换为实际作品集封面和 CI 截图，其他页面版式、角色标题及资料保持不变。
+
 用户人像经本地前景分离处理，未修改五官，上传原图未覆盖；站点只包含去背景后的裁切图。背景视频为本项目生成的 8 秒抽象动态示意，不是波士顿实拍。收到真实背景、实拍、PPT 和证书后按配置替换。
 
-首页使用与用户指定示例相同的[东北大学红 N／白字横版标识](https://raw.githubusercontent.com/Griffin-OS/cai-qiaofeng-portfolio/main/assets/northeastern-hero.png)，本地文件为 `public/assets/northeastern-hero.png`。只替换 `profile.schoolLogo`；教育卡片与联系区的其他院校占位图没有改动。`schoolLogoAlt` 提供对应的中英文替代文本。
+首页使用与用户指定示例相同的[东北大学红 N／白字横版标识](https://raw.githubusercontent.com/Griffin-OS/cai-qiaofeng-portfolio/main/assets/northeastern-hero.png)，本地文件为 `public/assets/northeastern-hero.png`。Northeastern 教育卡片另使用用户直接提供的 `public/assets/northeastern-education.png`，保留原图比例；其他院校及联系区标识未改。`schoolLogoAlt` 提供首页标识对应的中英文替代文本。
 
 页面中的“资料清单”可下载 TXT；资料通过当前聊天分批提供，没有上传服务器、登录或数据库。无需密码、账号凭证、身份证件或私人住址。
 

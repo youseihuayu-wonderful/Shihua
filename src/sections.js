@@ -253,7 +253,10 @@ export function renderSections({ content, gallery, ppt }) {
   const experiencePhotos = element('div', 'experience-gallery reveal');
   work.photos?.forEach((item, index) => {
     const figure = element('figure', index ? 'gallery-detail' : 'gallery-main');
-    const photo = galleryButton('experience-photo', text('工作影像资料', 'Work image materials'), work.photos, index);
+    const photo = item.href
+      ? action('', new URL(item.href, document.baseURI).href, 'experience-photo')
+      : galleryButton('experience-photo', text('工作影像资料', 'Work image materials'), work.photos, index);
+    if (item.href) photo.setAttribute('aria-label', text('在新标签页查看精选作品集', 'Open selected portfolio in a new tab'));
     photo.append(image(item, en, draft));
     figure.append(photo, element('figcaption', '', slotLabel(item, `Work photo slot ${index + 1}`)));
     experiencePhotos.append(figure);
@@ -261,6 +264,15 @@ export function renderSections({ content, gallery, ppt }) {
   const experienceCopy = element('div', 'experience-copy reveal');
   experienceCopy.dataset.delay = '120';
   experienceCopy.append(element('h3', '', work.title), element('p', '', work.description));
+  if (work.portfolio) {
+    const portfolioActions = element('div', 'experience-portfolio-actions');
+    const previewLink = action(work.portfolio.label, new URL(work.portfolio.preview, document.baseURI).href, 'experience-portfolio-link');
+    previewLink.setAttribute('aria-label', text('在新标签页查看精选作品集', 'View selected portfolio in a new tab'));
+    const pdfLink = action(text('下载 PDF', 'Download PDF'), new URL(work.portfolio.pdf, document.baseURI).href, 'experience-portfolio-link secondary');
+    pdfLink.download = 'Shihua_Yu_Selected_Portfolio.pdf';
+    portfolioActions.append(previewLink, pdfLink);
+    experienceCopy.append(portfolioActions);
+  }
   const responsibilities = element('div', 'experience-list');
   work.points?.forEach((point, index) => {
     const row = element('div');

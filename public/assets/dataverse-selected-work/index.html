@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Three selected open-source engineering case studies by Shihua Yu: Python API compatibility, LocalStack infrastructure and Java/Solr search.">
+  <meta name="theme-color" content="#090c0f">
+  <title>Shihua Yu — Selected Open-Source Portfolio</title>
+  <style>
+    :root { color-scheme: dark; --bg: #090c0f; --surface: #141a20; --fg: #f3f5f6; --muted: #aeb6bd; --line: #303941; --accent: #ffb000; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--fg); background: var(--bg); font: 15px/1.5 system-ui, sans-serif; }
+    a { color: inherit; text-underline-offset: 4px; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; padding: 22px 32px; border-bottom: 1px solid var(--line); }
+    .back { color: var(--muted); font-size: 12px; }
+    h1 { margin: 8px 0 3px; font-size: clamp(22px, 3vw, 30px); line-height: 1.2; }
+    .subtitle { margin: 0; color: var(--muted); font-size: 13px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .actions a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 16px; border: 1px solid var(--accent); border-radius: 4px; font-weight: 700; text-decoration: none; }
+    .actions .primary { color: var(--bg); background: var(--accent); }
+    .actions a:hover { filter: brightness(1.1); }
+    .sources { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 20px; padding: 14px 32px; color: var(--muted); font-size: 12px; }
+    .sources a { color: var(--fg); }
+    .sources .state { color: var(--muted); }
+    main { display: grid; gap: 28px; max-width: 1000px; margin: 0 auto; padding: 8px 20px 28px; }
+    .portfolio-page { margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+    .page-image { display: block; background: white; }
+    .page-image img { display: block; width: 100%; height: auto; }
+    figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; padding: 14px 18px; color: var(--muted); font-size: 12px; }
+    figcaption a { color: var(--fg); }
+    .note { margin: 0; padding: 0 32px 20px; color: var(--muted); font-size: 12px; }
+    @media (max-width: 640px) {
+      .toolbar { align-items: stretch; padding: 20px; }
+      .actions { width: 100%; }
+      .actions a { flex: 1; }
+      .sources { padding: 14px 20px; }
+      main { padding: 0 10px 16px; }
+      figcaption { padding: 12px 14px; }
+      .note { padding: 0 20px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="toolbar">
+    <div>
+      <a class="back" href="../../en.html#experience">Back to Shihua Yu’s website</a>
+      <h1>Selected open-source work</h1>
+      <p class="subtitle">Shihua Yu · Backend &amp; Data Infrastructure · 3 case studies · 4-page PDF</p>
+    </div>
+    <nav class="actions" aria-label="Portfolio document actions">
+      <a class="primary" href="./Shihua_Yu_Selected_Portfolio.pdf" target="_blank" rel="noopener noreferrer">Open PDF in new tab</a>
+      <a href="./Shihua_Yu_Selected_Portfolio.pdf" download="Shihua_Yu_Selected_Portfolio.pdf">Download PDF</a>
+    </nav>
+  </header>
+  <nav class="sources" aria-label="Public project sources">
+    <span>Code &amp; review:</span>
+    <a href="https://github.com/gdcc/pyDataverse/pull/247" target="_blank" rel="noopener noreferrer">Python PR #247</a>
+    <a href="https://github.com/IQSS/dataverse-frontend/pull/1057" target="_blank" rel="noopener noreferrer">S3 / CI PR #1057</a>
+    <a href="https://github.com/IQSS/dataverse/pull/12685" target="_blank" rel="noopener noreferrer">Java / Solr PR #12685 <span class="state">(open)</span></a>
+  </nav>
+  <main>
+    <figure class="portfolio-page">
+      <a class="page-image" href="./Shihua_Yu_Selected_Portfolio.pdf#page=1" target="_blank" rel="noopener noreferrer" aria-label="Open the overview in the interactive PDF">
+        <img src="./page-1.png" width="1190" height="1684" alt="Portfolio overview: Python runtime compatibility, LocalStack infrastructure and directory-aware file search.">
+      </a>
+      <figcaption><span>Overview · Three selected case studies</span><a href="./Shihua_Yu_Selected_Portfolio.pdf" target="_blank" rel="noopener noreferrer">Open interactive PDF</a></figcaption>
+    </figure>
+    <figure class="portfolio-page">
+      <a class="page-image" href="./Shihua_Yu_Selected_Portfolio.pdf#page=2" target="_blank" rel="noopener noreferrer" aria-label="Open the Python case study in the interactive PDF">
+        <img src="./page-2.png" width="1190" height="1684" loading="lazy" decoding="async" alt="Python Runtime Compatibility: problem, contribution, validation and merged PR evidence.">
+      </a>
+      <figcaption><span>01 · Python Runtime Compatibility · Merged</span><a href="https://github.com/gdcc/pyDataverse/pull/247" target="_blank" rel="noopener noreferrer">Code &amp; review</a></figcaption>
+    </figure>
+    <figure class="portfolio-page">
+      <a class="page-image" href="./Shihua_Yu_Selected_Portfolio.pdf#page=3" target="_blank" rel="noopener noreferrer" aria-label="Open the S3 and CI case study in the interactive PDF">
+        <img src="./page-3.png" width="1190" height="1684" loading="lazy" decoding="async" alt="Local S3 and CI Infrastructure: problem, contribution, validation and historical successful CI evidence.">
+      </a>
+      <figcaption><span>02 · Local S3 &amp; CI Infrastructure · Merged</span><a href="https://github.com/IQSS/dataverse-frontend/pull/1057" target="_blank" rel="noopener noreferrer">Code &amp; review</a></figcaption>
+    </figure>
+    <figure class="portfolio-page">
+      <a class="page-image" href="./Shihua_Yu_Selected_Portfolio.pdf#page=4" target="_blank" rel="noopener noreferrer" aria-label="Open the Java and Solr case study in the interactive PDF">
+        <img src="./page-4.png" width="1190" height="1684" loading="lazy" decoding="async" alt="Directory-Aware File Search: problem, contribution and reported validation. The PR remains open and unmerged.">
+      </a>
+      <figcaption><span>03 · Directory-Aware File Search · Open PR</span><a href="https://github.com/IQSS/dataverse/pull/12685" target="_blank" rel="noopener noreferrer">Code &amp; review</a></figcaption>
+    </figure>
+  </main>
+  <p class="note">These preview pages are rendered from the downloadable PDF. Open any page to read the interactive PDF with its clickable links. Validation summaries refer to the linked PR and CI records; an open PR is not a merged or deployed feature.</p>
+</body>
+</html>

@@ -90,7 +90,15 @@ function createContent(english) {
       type: text('工作与实习', 'Experience'), company, period: text('2026.07 至今', 'Jul. 2026–Present'),
       title: 'Software Engineer – Data & ML Systems',
       description: text('在 pyDataverse 与 Dataverse.jl 开源项目中完善数据工具、API 兼容性与测试基础设施。', 'Contributed data tooling, API compatibility fixes, and test infrastructure to the pyDataverse and Dataverse.jl open-source projects.'),
-      photos: [slot('开源工程工作照片待提供', 'Open-source engineering photo pending'), slot('数据工具界面截图待提供', 'Data tooling screenshot pending')],
+      photos: [
+        { src: './assets/dataverse-selected-work/cover.png', href: './assets/dataverse-selected-work/index.html', alt: text('精选开源作品集封面；点击在新页面预览', 'Selected open-source portfolio cover; open the preview in a new tab'), caption: text('查看精选作品集 · 3 个案例 ↗', 'Selected portfolio · 3 case studies ↗') },
+        { src: './assets/dataverse-selected-work/localstack-ci.png', alt: text('LocalStack 历史 CI 记录：e2e 与 component 成功', 'Historical LocalStack CI record: e2e and component succeeded'), caption: text('CI 成功记录 · 点击放大', 'CI success · click to enlarge') },
+      ],
+      portfolio: {
+        preview: './assets/dataverse-selected-work/index.html',
+        pdf: './assets/dataverse-selected-work/Shihua_Yu_Selected_Portfolio.pdf',
+        label: text('查看精选作品集 ↗', 'View selected portfolio ↗'),
+      },
       points: text(['修复 Python 3.14 异步事件循环故障，保持脚本、notebook 与活动事件循环中的同步 API 行为。', '修正嵌套元数据及 ORCID 序列化；通过可配置端点和隔离 fixtures，使 Dataverse.jl CI 与生产环境解耦。', '使用 LocalStack 支持无需凭据的 fork S3 与端到端测试。', '139 项端到端测试及 267 项组件测试通过。'], ['Fixed Python 3.14 async event-loop failures while preserving synchronous APIs in scripts, notebooks, and active event loops.', 'Corrected nested metadata and ORCID serialization; decoupled Dataverse.jl CI from production with configurable endpoints and isolated fixtures.', 'Enabled credential-free fork-based S3 and end-to-end testing with LocalStack.', '139 end-to-end and 267 component tests passing.']),
       additionalRoles: [
         { company: 'OnePlus', type: text('全球消费电子公司', 'Global Consumer Electronics Company'), period: text('2023.10–2026.02', 'Oct. 2023–Feb. 2026'), location: 'Bellevue, WA', title: 'Software Test & Program Engineer – AI/ML Product Evaluation', points: text(['构建 Python / Excel 工作流，分析模型输出、设备日志及标注场景，生成 KPI 表格与定期工程报告。', '以错误分类评估多语言语音、翻译、搜索与 UI，每周向工程和产品团队汇报质量趋势及发布风险。'], ['Built Python/Excel workflows to analyze model outputs, device logs, and labeled scenarios, producing KPI tables and recurring engineering reports.', 'Evaluated multilingual voice, translation, search, and UI with error taxonomies; presented weekly quality trends and release risks to engineering and product teams.']) },
@@ -115,7 +123,7 @@ function createContent(english) {
     education: [
       {
         institution: text('美国东北大学', 'Northeastern University'), institutionEnglish: 'NORTHEASTERN UNIVERSITY',
-        logo: './assets/logo-slot.svg', website: '', backgroundVideo: './assets/ambient-loop.mp4', poster: './assets/ambient-poster.svg',
+        logo: './assets/northeastern-education.png', website: '', backgroundVideo: './assets/ambient-loop.mp4', poster: './assets/ambient-poster.svg',
         degree: text('人工智能理学硕士', 'Master of Science in Artificial Intelligence'), degreeEnglish: 'MS ARTIFICIAL INTELLIGENCE',
         focus: text('人工智能 · 在读', 'Artificial Intelligence · In progress'),
         period: text('2026.09 至今', 'Sep. 2026–Present'), location: '', gpa: '—', transcript: '', ranks: [], courses: [], currentCourse: '',
