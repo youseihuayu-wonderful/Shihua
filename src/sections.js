@@ -51,6 +51,10 @@ function icon(kind = 'projects') {
     awards: 'M8 5h8v5a4 4 0 0 1-8 0ZM8 7H4v2a4 4 0 0 0 4 4M16 7h4v2a4 4 0 0 1-4 4M12 14v5M8 20h8',
     skills: 'M4 5h16v12H4ZM8 21l4-4 4 4M8 9h8M8 13h5',
     contact: 'M4 5h16v14H4ZM4 6l8 7 8-7',
+    connect: 'M7 12a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM21 5a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM21 19a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM6.8 11l10.4-5M6.8 13l10.4 5',
+    phone: 'M7 3.8 10 3l1.8 4.3-2.2 1.5c1.1 2.5 3.1 4.5 5.6 5.6l1.5-2.2 4.3 1.8-.8 3c-.3 1.2-1.5 2-2.7 1.8C10.7 17.4 6.6 13.3 5.2 6.5 5 5.3 5.8 4.1 7 3.8Z',
+    code: 'M8 7 3 12l5 5M16 7l5 5-5 5M14 4l-4 16',
+    location: 'M12 20s6-5.2 6-10.4a6 6 0 1 0-12 0C6 14.8 12 20 12 20ZM14 9.5a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z',
   };
   const wrap = element('span', 'section-icon');
   wrap.setAttribute('aria-hidden', 'true');
@@ -575,7 +579,7 @@ export function renderSections({ content, gallery, ppt }) {
   const contactShell = element('div', 'section-shell contact-video-content');
   const contactHeading = element('div', 'contact-heading reveal');
   const contactTitle = element('div');
-  contactTitle.append(eyebrow("LET’S CONNECT", 'contact'), element('h2', '', content.contact.heading));
+  contactTitle.append(eyebrow("LET’S CONNECT", 'connect'), element('h2', '', content.contact.heading), element('p', 'contact-click-hint', text('点击下方联系', 'Choose a way to connect')));
   const logoRail = element('div', 'contact-logo-rail');
   content.contact.logos.forEach((logo) => {
     const item = element('div', 'contact-logo');
@@ -588,7 +592,7 @@ export function renderSections({ content, gallery, ppt }) {
     const valid = webHref(method.href, true);
     const item = action('', method.href, 'contact-method', true);
     const label = element('small');
-    label.append(icon('contact'), document.createTextNode(method.label));
+    label.append(icon(method.icon), document.createTextNode(method.label));
     item.append(label, element('strong', '', method.value), element('span', 'contact-action-label', '↗'));
     if (!valid) {
       item.append(element('span', 'contact-materials-label', text('资料待补充 · 查看说明', 'Materials pending · View details')));
@@ -596,8 +600,8 @@ export function renderSections({ content, gallery, ppt }) {
     }
     methods.append(item);
   });
-  const contactMeta = element('div', 'contact-meta');
-  contactMeta.append(element('span', '', content.contact.availability), videoNote());
+  const contactMeta = element('footer', 'contact-meta');
+  contactMeta.append(action('LINKEDIN ↗', content.contact.linkedIn, 'contact-social'), element('span', 'contact-signature', `© ${new Date().getFullYear()} ${content.profile.name}`));
   contactShell.append(contactHeading, methods, contactMeta);
   stage.append(contactShell);
   contact.append(stage);

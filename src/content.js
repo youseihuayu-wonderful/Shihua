@@ -27,11 +27,10 @@ function createContent(english) {
   const text = (zh, en) => english ? en : zh;
   const slot = (zh, en) => imageSlot(text(zh, en), english);
   const methods = [
-    { label: text('EMAIL / 邮箱', 'EMAIL'), value: publicEmail, href: `mailto:${publicEmail}` },
-    { label: 'LINKEDIN', value: 'linkedin.com/in/shihuy', href: 'https://www.linkedin.com/in/shihuy/' },
-    { label: 'GITHUB', value: 'youseihuayu-wonderful', href: 'https://github.com/youseihuayu-wonderful' },
-    { label: text('PHONE / 电话', 'PHONE'), value: '+1 (206) 454-0097', href: 'tel:+12064540097' },
-    { label: text('LOCATION / 所在地', 'LOCATION'), value: 'Boston, MA', href: 'https://www.google.com/maps/search/?api=1&query=Boston%2C%20MA' },
+    { icon: 'contact', label: text('EMAIL / 邮箱', 'EMAIL'), value: publicEmail, href: `mailto:${publicEmail}` },
+    { icon: 'phone', label: text('PHONE / 电话', 'PHONE'), value: '+1 (206) 454-0097', href: 'tel:+12064540097' },
+    { icon: 'code', label: 'GITHUB', value: 'youseihuayu-wonderful', href: 'https://github.com/youseihuayu-wonderful' },
+    { icon: 'location', label: text('LOCATION / 所在地', 'LOCATION'), value: 'Boston, MA', href: 'https://www.google.com/maps/search/?api=1&query=Boston%2C%20MA' },
   ];
   return {
     language: english ? 'en' : 'zh',
@@ -188,13 +187,13 @@ function createContent(english) {
     },
     contact: {
       heading: text('期待与您交流。', 'Let’s connect.'),
-      video: './assets/ambient-loop.mp4', poster: './assets/ambient-poster.svg',
+      video: './assets/boston-contact.mp4', poster: './assets/boston-contact-poster.jpg',
       logos: [
-        { src: './assets/logo-slot.svg', alt: text('城市标识待提供', 'City logo pending') },
-        { src: './assets/logo-slot.svg', alt: text('Northeastern University 标识待提供', 'Northeastern University logo pending') },
-        { src: './assets/logo-slot.svg', alt: text('University of Washington 标识待提供', 'University of Washington logo pending') },
+        { src: './assets/meet-boston-logo.svg', alt: 'Meet Boston' },
+        { src: './assets/northeastern-contact.png', alt: text('美国东北大学', 'Northeastern University') },
+        { src: './assets/washington-contact-white.png', alt: text('华盛顿大学', 'University of Washington') },
       ],
-      methods, availability: 'BASED IN BOSTON, MA',
+      methods, linkedIn: 'https://www.linkedin.com/in/shihuy/',
     },
   };
 }

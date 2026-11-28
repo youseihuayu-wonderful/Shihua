@@ -33,12 +33,14 @@ npm run preview
 - `experience`、`education`、`coursework`：经历、学校与研究评估方法。`experience.additionalRoles` 展示 featured work 以外的工作时间线；技术技能不是已修课程。
 - `research`：研究预印本的题目、作者、日期和 arXiv 链接。`awards` 已填入用户确认的 Dean’s List（University of Washington）与 Graduate Scholarship（Northeastern University College of Engineering）；未提供年份、金额或证书图片，不作推断。无图片的荣誉显示为文字卡片，有真实证书图片时才提供图集入口。`honors` 暂无额外统计。
 - `skills`：技术表达／协作经历、PPT 图集及 `GOLF` 个人兴趣。首格使用用户提供的高尔夫视频（`golf-01.mp4`），不重编码，保留完整画面与音频，去除容器元数据并启用 fast-start；封面取自实际视频。原始文件未改动，播放采用原生控件、不自动播放，收起 GOLF 或打开其他图片时暂停。第二格使用用户提供的球场合影（`golf-02.jpg`），缩略图保留完整画面，可点击查看大图；第三、四格仍为照片待提供，不用图库素材冒充本人照片。`skills.technicalGroups` 保存简历中六类技能与语言，不推断熟练度。
-- `contact`：公开联系入口与背景素材。
+- `contact`：`methods` 提供邮箱、电话、GitHub、所在地四格入口，`linkedIn` 放在页脚；配置城市／院校标识、背景视频和封面。
 - `englishContent`：同结构英文内容。添加真实中文内容后同步补充对应英文，不保留英文资料指引充当真实介绍。
 
 图片和 PDF 放在 `public/assets/`，内容路径写成 `./assets/文件名`。普通图集项目为 `{ src, alt, caption }`；PPT 图集使用 `slides` 数组。当前 11／10 页仅是明确标注的结构资料位，不代表用户真实作品页数。
 
-东北大学教育卡片的校园背景视频与封面来自[参考站点](https://griffin-os.github.io/cai-qiaofeng-portfolio/#education)：`northeastern-education-loop.mp4` 与 `northeastern-paws-poster.jpg`。保留完整原视频，不作为本人拍摄或项目成果的证明；素材复用许可未由本项目确认。仅第一张教育卡片使用这些文件，联系区继续使用原有的合成背景。
+东北大学教育卡片的校园背景视频与封面来自[参考站点](https://griffin-os.github.io/cai-qiaofeng-portfolio/#education)：`northeastern-education-loop.mp4` 与 `northeastern-paws-poster.jpg`。保留完整原视频，仅用于第一张教育卡片，不作为本人拍摄或项目成果的证明。
+
+联系页复用[参考站联系区](https://griffin-os.github.io/cai-qiaofeng-portfolio/#contact)的波士顿航拍、封面、Meet Boston 与 Northeastern 标识；背景提取为 24 秒、1280×720、H.264 的循环片段（`boston-contact.mp4`，约 2.6 MB），可见时静音播放，减少动态效果时显示封面。University of Washington 使用[官方品牌资源](https://www.washington.edu/brand/brand-elements/logos/)中的白色堆叠标识；院校图片等比例缩小，不裁切。上述参考素材不作为本人拍摄或项目成果的证明；参考站素材的复用许可未由本项目确认。
 
 机械臂项目已接入用户提供的四张 MuJoCo 仿真截图，按场景概览、抓碗与保持、瓶子转移、杯子入抽屉排序。原图位于 `public/assets/robotics-*.png`；点击可放大，支持按钮与方向键切换，中英文说明同步维护。
 
@@ -46,9 +48,9 @@ npm run preview
 
 开源工程工作区已接入精选作品集，入口为 `public/assets/dataverse-selected-work/index.html`：封面和「查看精选作品集」按钮均在新标签页打开独立 PDF 预览，另有下载入口及原 PR 链接。新版 PDF 为 4 页（概览 + 3 个单页案例），精选 Python 异步兼容、LocalStack 开发／CI、Java／Solr 目录搜索；最后一项明确标注未合并。验证数据来自链接中的 PR／CI 记录，不是本站重新执行的测试。工作区原资料位已替换为实际作品集封面和 CI 截图，其他页面版式、角色标题及资料保持不变。
 
-用户人像经本地前景分离处理，未修改五官，上传原图未覆盖；站点只包含去背景后的裁切图。背景视频为本项目生成的 8 秒抽象动态示意，不是波士顿实拍。收到真实背景、实拍、PPT 和证书后按配置替换。
+用户人像经本地前景分离处理，未修改五官，上传原图未覆盖；站点只包含去背景后的裁切图。其余使用 `ambient-loop.mp4` 的区域仍为本项目生成的 8 秒抽象动态示意，不是实拍。收到 PPT、证书及其他个人实拍后按配置替换。
 
-首页使用与用户指定示例相同的[东北大学红 N／白字横版标识](https://raw.githubusercontent.com/Griffin-OS/cai-qiaofeng-portfolio/main/assets/northeastern-hero.png)，本地文件为 `public/assets/northeastern-hero.png`。Northeastern 教育卡片另使用用户直接提供的 `public/assets/northeastern-education.png`，保留原图比例；其他院校及联系区标识未改。`schoolLogoAlt` 提供首页标识对应的中英文替代文本。
+首页使用与用户指定示例相同的[东北大学红 N／白字横版标识](https://raw.githubusercontent.com/Griffin-OS/cai-qiaofeng-portfolio/main/assets/northeastern-hero.png)，本地文件为 `public/assets/northeastern-hero.png`。Northeastern 教育卡片另使用用户直接提供的 `public/assets/northeastern-education.png`，保留原图比例；其他教育卡片的院校标识未改。`schoolLogoAlt` 提供首页标识对应的中英文替代文本。
 
 页面中的“资料清单”可下载 TXT；资料通过当前聊天分批提供，没有上传服务器、登录或数据库。无需密码、账号凭证、身份证件或私人住址。
 
