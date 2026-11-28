@@ -170,9 +170,9 @@ function createContent(english) {
         { label: text('研究协作', 'RESEARCH'), english: 'COLLABORATION', title: text('共同分析与可重复评估', 'Collaborative analysis & repeatable evaluation'), description: text('与研究合作者采集行为轨迹并分析任务正确性与失败案例。语言：English、Mandarin Chinese、Korean。', 'Worked with research collaborators to collect behavior traces and analyze task correctness and failure cases. Languages: English, Mandarin Chinese, Korean.') },
       ],
       decks: [11, 10].map((count, index) => ({ id: `ppt-0${index + 1}`, title: text(`演示材料待提供 ${index + 1}`, `Presentation materials pending ${index + 1}`), subtitle: text('版式示意 · 非真实个人作品', 'Layout illustration · not an actual personal work'), cover: './assets/slide-slot.svg', draft: true, slides: slideSlots(count, english) })),
-      interests: [text('个人兴趣尚未提供', 'Personal interests not yet provided')],
+      interests: [],
       music: { label: text('音乐／作品未提供', 'Music / personal work not provided'), href: '' },
-      photos: Array.from({ length: 4 }, (_, index) => slot(`摄影作品待提供 ${index + 1}`, `Photography work pending ${index + 1}`)),
+      photos: Array.from({ length: 4 }, (_, index) => slot(`高尔夫照片待提供 ${index + 1}`, `Golf photo pending ${index + 1}`)),
     },
     contact: {
       heading: text('期待与您交流。', 'Let’s connect.'),

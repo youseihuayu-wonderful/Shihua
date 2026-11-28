@@ -7,7 +7,7 @@ function checklist(language) {
     { title: text('项目与工作影像', 'Project and work visuals'), items: [text('项目与四段工作／实习文字已根据简历填写', 'Project descriptions and four work / internship roles are filled from your resume'), text('待补截图、演示视频及可公开的项目或贡献链接', 'Screenshots, demo videos and public project or contribution links are still needed')] },
     { title: text('研究、荣誉与证书', 'Research, awards and certificates'), items: [text('两篇研究预印本的题目、作者与 arXiv 链接已接入', 'Both research preprint titles, authors and arXiv links are connected'), text('Dean’s List 与 Graduate Scholarship 已填写；年份与证书图片可选补充', 'Dean’s List and Graduate Scholarship are filled in; dates and certificate images can be added optionally')] },
     { title: text('PPT 与演示作品', 'Presentations'), items: [text('待补 PPT、PDF 或按顺序导出的演示页面', 'PPT, PDF or ordered presentation images are still needed'), text('简历 PDF 不会冒充项目演示作品', 'The resume PDF is not presented as project presentation work')] },
-    { title: text('摄影、兴趣与联系', 'Photography, interests and contact'), items: [text('邮箱、电话、LinkedIn、GitHub 与 Boston, MA 已接入', 'Email, phone, LinkedIn, GitHub and Boston, MA are connected'), text('摄影、兴趣和音乐作品按你愿意公开的内容补充', 'Add photography, interests and music only if you want to share them publicly')] },
+    { title: text('高尔夫、兴趣与联系', 'Golf, interests and contact'), items: [text('邮箱、电话、LinkedIn、GitHub 与 Boston, MA 已接入', 'Email, phone, LinkedIn, GitHub and Boston, MA are connected'), text('个人兴趣已填写为 GOLF；高尔夫照片和音乐作品按你愿意公开的内容补充', 'GOLF is listed as a personal interest; add golf photos and music only if you want to share them publicly')] },
   ];
 }
 

@@ -530,7 +530,7 @@ export function renderSections({ content, gallery, ppt }) {
   const interestLabel = element('span', 'interest-label', text('兴趣爱好', 'INTERESTS'));
   interestLabel.append(element('br'), element('i', '', text('INTERESTS', 'BEYOND WORK')));
   const interestList = element('div', 'interest-list');
-  const photoToggle = button('', draft ? text('摄影资料位', 'Photography slots') : text('摄影', 'Photography'));
+  const photoToggle = button('', 'GOLF');
   photoToggle.setAttribute('aria-expanded', 'false');
   photoToggle.setAttribute('aria-controls', 'photography-gallery');
   interestList.append(photoToggle, action(content.skills.music.label, content.skills.music.href, 'music-link'));
@@ -541,9 +541,9 @@ export function renderSections({ content, gallery, ppt }) {
   content.skills.photos.forEach((photo, index) => {
     const figure = element('figure');
     figure.style.animationDelay = `${index * 60}ms`;
-    const photoButton = galleryButton('photography-button', text('摄影作品', 'Photography'), content.skills.photos, index);
+    const photoButton = galleryButton('photography-button', text('高尔夫', 'Golf'), content.skills.photos, index);
     photoButton.append(image(photo, en, draft));
-    figure.append(photoButton, element('figcaption', '', slotLabel(photo, `Photography material slot ${index + 1}`)));
+    figure.append(photoButton, element('figcaption', '', slotLabel(photo, `Golf photo pending ${index + 1}`)));
     photography.append(figure);
   });
   photoToggle.addEventListener('click', () => {
